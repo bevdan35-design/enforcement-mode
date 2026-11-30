@@ -1,0 +1,81 @@
+# Enforcement Mode — elevated static preview
+
+A premium rebuild of the live Cloudflare Workers prototype at `https://enforcement-mode.bevdan35.workers.dev/`.
+
+This folder is a complete static site. It has **not** been published. There was no editable GitHub or Lovable source for the Worker, and the Lovable workspace was out of credits, so the upgrade was built here for review, GitHub Pages, or a later Workers redeploy.
+
+## What it is
+
+Enforcement Mode is a local, browser-only tool for organizing creative-work evidence, documenting rights questions, and preparing a structured, human-reviewed record before someone publishes, licenses, or seeks professional advice.
+
+It is a prototype demonstration. It does not offer accounts, payment, legal advice, ownership verification, infringement determinations, legal protection, or copyright filings.
+
+## Run locally
+
+From this folder:
+
+```bash
+python3 -m http.server 8765
+```
+
+Then open:
+
+- Landing page: http://127.0.0.1:8765/
+- Demo: http://127.0.0.1:8765/app/ or http://127.0.0.1:8765/app.html
+
+## Deploy
+
+**Cloudflare Workers (static assets)** — from this folder, after confirming the existing `enforcement-mode` Worker settings will not be overwritten:
+
+```bash
+npx wrangler deploy
+```
+
+The included `wrangler.jsonc` names the Worker `enforcement-mode` and serves this directory as static assets. Review routes, bindings, and headers on the current Worker before deploying.
+
+**GitHub Pages** — push this folder to a repository and enable Pages from the root (or `/docs` if you move the files). Use a project site such as `https://bevdan35-design.github.io/<repo>/`. Links are relative, so a project-pages path works. The demo lives at `app/`.
+
+Do not publish until the site has been reviewed.
+
+## Visual system (Black Titanium)
+
+The site chrome uses the Black Titanium studio palette and type, shared with BrandSheet and the studio marketing site.
+
+| Token | Hex | Use |
+| --- | --- | --- |
+| Obsidian | `#0B0B0C` | Page background, button text on gold, theme color |
+| Graphite | `#151517` | Panels, cards, header wash |
+| Steel | `#2A2A2E` | Borders and rules |
+| Titanium | `#C8CAD2` | Secondary text |
+| Platinum | `#F3EFE6` | Primary text on dark |
+| Gold | `#C9A45C` | Primary buttons, key accents, focus rings (used sparingly) |
+| Alert clay | `#E08A6A` | Warnings only (not a “clearance” color) |
+
+Typography: **Cormorant Garamond** (display and headings), **Karla** (UI and body), **IBM Plex Mono** (record / JSON). Display and body fonts are self-hosted in `fonts/` (SIL Open Font License). Mono is also self-hosted.
+
+Motion is restrained and honors `prefers-reduced-motion`. Focus rings are 3px official gold with a 4px offset.
+
+## What was preserved
+
+All real copy, pricing, disclaimers, stage names, field labels, gate names, and the JSON export shape from the live site:
+
+- Six stages (Intake through Next steps) with the original help text and 24 fields
+- Eight manual gates, recorded as reviewer assertions only
+- Evidence entries requiring both a reference and a support explanation
+- Human-review checkbox required before export
+- Download filename `enforcement-review.json` with `reviewAcknowledged`, `disclaimer: "Not legal advice or rights clearance"`, `exportedAt`, plus `stage`, `values`, `gates`, `entries`, and `log`
+- $35 / month / single-user as a planned offering, not for purchase
+- “Slim's TITANIUM V9.1” and prototype footer
+- No accounts, payments, invented stats, testimonials, or social handles
+
+## Elite additions (local only)
+
+- Refined typography, layout, scales mark, and accessibility (skip link, labels, focus states, reduced motion, print stylesheet)
+- Autosave to `localStorage` (`enforcement-mode-session`). Export stays locked after a restore until the review statement is acknowledged again
+- Stage completion indicators (0–4 fields)
+- Formatted record preview, Copy JSON, and Print / save PDF
+- Inline evidence validation in addition to the original required-fields rule
+
+## Quality checklist
+
+See the notes in the handoff for what was tested locally versus what remains unverified on a live host.

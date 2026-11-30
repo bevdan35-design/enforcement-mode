@@ -1,0 +1,13 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Enforcement Mode mark">
+  <rect width="64" height="64" rx="14" fill="#0B0B0C"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#2A2A2E" stroke-width="1.5"/>
+  <g fill="none" stroke="#C9A45C" stroke-linecap="round">
+    <circle cx="32" cy="11" r="3" fill="#C9A45C" stroke="none"/>
+    <path d="M32 14v32M18 54h28" stroke-width="2"/>
+    <path d="M22 54v-3M42 54v-3" stroke-width="2"/>
+    <path d="M8 24h48" stroke-width="2"/>
+    <path d="M14 24v10M50 24v10" stroke-width="1.6"/>
+    <path d="M6 34c0 7 3.6 12 8 12s8-5 8-12H6z" stroke-width="1.7" fill="#C9A45C" fill-opacity=".08"/>
+    <path d="M42 34c0 7 3.6 12 8 12s8-5 8-12H42z" stroke-width="1.7" fill="#C9A45C" fill-opacity=".08"/>
+  </g>
+</svg>

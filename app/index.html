@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="description" content="Enforcement Mode: organize evidence, review rights questions, and prepare a human-reviewed copyright workflow.">
+  <title>Enforcement Mode — Evidence Review</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <meta property="og:title" content="Enforcement Mode — Evidence Review">
+  <meta property="og:description" content="Enforcement Mode: organize evidence, review rights questions, and prepare a human-reviewed copyright workflow.">
+  <meta property="og:image" content="../assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="../assets/og-image.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="app">
+  <a class="skip" href="#heading">Skip to workflow</a>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <svg class="mark" style="width:36px;height:36px" viewBox="0 0 64 64" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="9" r="3" fill="currentColor"/>
+  <path d="M32 12v36M18 56h28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M22 56v-3M42 56v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M8 22h48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M14 22v10M50 22v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M6 32c0 7 3.6 12 8 12s8-5 8-12H6z" stroke="currentColor" stroke-width="1.7" fill="currentColor" fill-opacity=".08"/>
+  <path d="M42 32c0 7 3.6 12 8 12s8-5 8-12H42z" stroke="currentColor" stroke-width="1.7" fill="currentColor" fill-opacity=".08"/>
+</svg>
+      <span class="brand-lockup">
+        <strong>Enforcement Mode</strong>
+        <small>Evidence review</small>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../">Overview</a>
+      <a href="./" aria-current="page">Demo</a>
+    </nav>
+  </header>
+  <div class="wrap">
+    <p class="scope"><strong>TITANIUM V9.1 · Local evidence-first review prototype · Not legal advice.</strong> <strong>Scope:</strong> Organize a copyright-related review, document evidence, identify unanswered questions, and prepare a human-reviewed record. No automated legal determinations, ownership verification, or external searches.</p>
+    <div id="restore" class="restore" role="status"></div>
+    <div class="app-grid">
+      <nav class="stage-nav" id="steps" aria-label="Workflow stages"></nav>
+      <main>
+        <section class="app-panel">
+          <h2 id="heading" tabindex="-1"></h2>
+          <p id="help" class="help"></p>
+          <div id="fields"></div>
+          <div class="controls">
+            <button type="button" class="tool" id="prev">Previous</button>
+            <button type="button" class="tool" id="next">Next stage</button>
+            <span class="pill" id="progress"></span>
+          </div>
+        </section>
+        <section class="app-panel">
+          <h2>Eight review gates</h2>
+          <p class="help">Manual checkpoints only. Checking a box records a reviewer assertion, not an independent validation.</p>
+          <div id="gates"></div>
+        </section>
+        <section class="app-panel">
+          <h2>Evidence and audit trail</h2>
+          <label class="field">Evidence reference / source URL / file name
+            <input id="evidence" type="text" placeholder="Record where the evidence can be found">
+          </label>
+          <label class="field">What does this evidence actually support?
+            <textarea id="support"></textarea>
+          </label>
+          <p class="error" id="evidence-error" role="alert"></p>
+          <button type="button" class="tool" id="add">Add evidence entry</button>
+          <div id="entries" class="entries"></div>
+        </section>
+        <section class="app-panel">
+          <h2>Human review &amp; export</h2>
+          <label class="check"><input type="checkbox" id="reviewed"> I have reviewed this record and understand it is not a legal determination.</label>
+          <div class="controls">
+            <button type="button" class="tool" id="export" disabled>Export JSON record</button>
+            <button type="button" class="tool" id="copy" disabled>Copy JSON</button>
+            <button type="button" class="tool" id="print">Print / save PDF</button>
+            <button type="button" class="tool" id="reset">Clear local session</button>
+          </div>
+          <p class="status warning" id="notice">Export is locked until human review is acknowledged.</p>
+          <pre id="summary" class="summary"></pre>
+          <details class="record-fold" id="record-fold">
+            <summary>Full record preview</summary>
+            <div id="record-preview" class="record-preview"></div>
+          </details>
+        </section>
+      </main>
+    </div>
+  </div>
+  <footer class="site-footer">Enforcement Mode · Prototype website · TITANIUM V9.1 · No live billing or hosted account system</footer>
+  <script src="../js/app.js"></script>
+</body>
+</html>
