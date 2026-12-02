@@ -4,48 +4,55 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "enforcement-mode-session-v2";
+  const STORAGE_KEY = "enforcement-mode-session-v3";
 
-  const stages = [
-    [
-      "Register",
-      "Log the work: title, date, and version. This is a record of your claim, not proof of ownership.",
-      ["Work title", "Date (created or first logged)", "Version", "Claimed creator or rights holder"],
-    ],
-    [
-      "Document",
-      "Capture creation evidence: drafts, files, and metadata. Record what exists; do not infer ownership from a name.",
-      ["Drafts and files (names and locations)", "Metadata captured (dates, software, file details)", "Collaborators or third-party material", "Known permissions or licenses"],
-    ],
-    [
-      "Protect",
-      "Prepare a copyright notice and rights statement to apply to the work. Drafts only; nothing is filed or registered.",
-      ["Draft copyright notice", "Draft rights statement", "Where the notice will appear", "Questions for qualified counsel"],
-    ],
-    [
-      "Monitor",
-      "Track where the work is used and note potential misuse you find yourself. No automatic searching happens here.",
-      ["Where the work is used or published", "Potential misuse observed (describe with source)", "Date found and evidence reference", "Follow-up needed"],
-    ],
-    [
-      "Enforce",
-      "Prepare a notice or takedown request from a template. Records and drafts only: it is never sent for you, and a person or qualified professional must review it first.",
-      ["Notice or takedown draft (from template)", "Recipient or platform", "Evidence to attach", "Release decision (human only)"],
-    ],
-    [
-      "Maintain",
-      "Update, archive, and preserve versions so the record stays current.",
-      ["Version archived", "Archive location", "Next review or update date", "Responsible person"],
-    ],
-  ];
+  const MODES = {
+    review: {
+      label: "Review new content",
+      stages: [
+        ["Intake", "Capture content details, purpose, and ownership claims. Claims are recorded as claims, not verified.",
+          ["Content title or description", "Purpose or intended use", "Ownership claim (who says they own it)", "Where the content came from"]],
+        ["Analysis", "Identify content type, source, and usage. Do not infer ownership from a name.",
+          ["Content type (text, image, audio, video, other)", "Source and how it was obtained", "How it would be used or published", "Known permissions or licenses"]],
+        ["Risk Check", "List possible copyright, trademark, and permission questions to check. This is informational, not a legal conclusion.",
+          ["Possible copyright questions", "Possible trademark questions", "Permissions still missing", "Questions for a qualified attorney"]],
+        ["Options", "Outline possible next steps and alternatives for review, such as asking permission or using different material.",
+          ["Permission or license route", "Alternative content route", "Further research needed", "Decision owner"]],
+        ["Document", "Create a record with evidence, sources, and decisions. Add entries in the evidence log below.",
+          ["Evidence summary", "Sources consulted", "Decisions made and by whom", "Open uncertainties"]],
+        ["Next Steps", "Track actions and prepare for publishing or use. Reminders are noted here by hand; automatic reminders are not built yet.",
+          ["Next action", "Responsible person", "Reminder or due date (noted manually)", "Release decision (human only)"]],
+      ],
+    },
+    protect: {
+      label: "Protect your work",
+      stages: [
+        ["Register", "Log the work: title, date, and version. This is a record of your claim, not proof of ownership.",
+          ["Work title", "Date (created or first logged)", "Version", "Claimed creator or rights holder"]],
+        ["Document", "Capture creation evidence: drafts, files, and metadata. Record what exists; do not infer ownership from a name.",
+          ["Drafts and files (names and locations)", "Metadata captured (dates, software, file details)", "Collaborators or third-party material", "Known permissions or licenses"]],
+        ["Protect", "Prepare a copyright notice and rights statement to apply to the work. Drafts only; nothing is filed or registered.",
+          ["Draft copyright notice", "Draft rights statement", "Where the notice will appear", "Questions for qualified counsel"]],
+        ["Monitor", "Track where the work is used and note potential misuse you find yourself. No automatic searching happens here.",
+          ["Where the work is used or published", "Potential misuse observed (describe with source)", "Date found and evidence reference", "Follow-up needed"]],
+        ["Enforce", "Prepare a notice or takedown request from a template. Records and drafts only: it is never sent for you, and a person or qualified professional must review it first.",
+          ["Notice or takedown draft (from template)", "Recipient or platform", "Evidence to attach", "Release decision (human only)"]],
+        ["Maintain", "Update, archive, and preserve versions so the record stays current.",
+          ["Version archived", "Archive location", "Next review or update date", "Responsible person"]],
+      ],
+    },
+  };
+  const MODE_KEYS = ["review", "protect"];
 
   const gates = [
-    "Truth: source and claim verification",
-    "Function: does it work as intended?",
-    "Resilience: can it withstand misuse, change, or error?",
-    "Experience: clear, useful, and age-appropriate",
-    "Design: professional, accessible, and on-brand",
-    "Business Value: real need and market potential",
+    "Truth: factual accuracy, source and claim verification",
+    "Function: works as designed and as intended",
+    "Resilience: stable and repeatable; withstands misuse, change, or error",
+    "Experience: clear, engaging, useful, and age-appropriate",
+    "Design: clear, usable, accessible, and on-brand",
+    "Legal/Rights: copyright, trademark, and permission risk review",
+    "Evidence: source documentation and validation",
+    "Business Value: practical, useful, and scalable",
     "Future Value: long-term impact and scalability",
     "Asset Preservation: version control and asset register",
   ];
@@ -53,8 +60,11 @@
   const $ = (id) => document.getElementById(id);
 
   function defaultState() {
-    return { stage: 0, values: {}, gates: {}, entries: [], log: [] };
+    return { mode: "review", stage: 0, pos: { review: 0, protect: 0 }, values: {}, gates: {}, entries: [], log: [] };
   }
+
+  const cur = () => MODES[state.mode].stages;
+  const fk = (si, fi) => state.mode + ":" + si + ":" + fi;
 
   function loadState() {
     try {
@@ -63,6 +73,10 @@
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return { state: defaultState(), restored: false };
       const state = defaultState();
+      if (MODE_KEYS.includes(parsed.mode)) state.mode = parsed.mode;
+      if (parsed.pos && typeof parsed.pos === "object") {
+        MODE_KEYS.forEach((m) => { if (Number.isInteger(parsed.pos[m]) && parsed.pos[m] >= 0 && parsed.pos[m] <= 5) state.pos[m] = parsed.pos[m]; });
+      }
       if (Number.isInteger(parsed.stage) && parsed.stage >= 0 && parsed.stage <= 5) state.stage = parsed.stage;
       if (parsed.values && typeof parsed.values === "object") state.values = parsed.values;
       if (parsed.gates && typeof parsed.gates === "object") state.gates = parsed.gates;
@@ -77,7 +91,9 @@
   function persist() {
     try {
       const toSave = {
+        mode: state.mode,
         stage: state.stage,
+        pos: state.pos,
         values: state.values,
         gates: state.gates,
         entries: state.entries,
@@ -104,10 +120,10 @@
   }
 
   function filledCountForStage(index) {
-    const fields = stages[index][2];
+    const fields = cur()[index][2];
     let n = 0;
     for (let i = 0; i < fields.length; i++) {
-      const v = state.values[index + ":" + i];
+      const v = state.values[fk(index, i)];
       if (v && String(v).trim()) n++;
     }
     return n;
@@ -126,6 +142,7 @@
   function goToStage(index, focusHeading) {
     saveFields();
     state.stage = index;
+    state.pos[state.mode] = index;
     persist();
     render();
     if (focusHeading) {
@@ -135,13 +152,14 @@
   }
 
   function update() {
-    const filled = Object.values(state.values).filter((v) => v && String(v).trim()).length;
+    const filled = Object.keys(state.values).filter((k) => k.indexOf(state.mode + ":") === 0 && state.values[k] && String(state.values[k]).trim()).length;
     const gateCount = Object.values(state.gates).filter(Boolean).length;
     $("summary").textContent =
-      "Recorded fields: " + filled + "/24\n" +
+      "Workflow: " + MODES[state.mode].label + "\n" +
+      "Recorded fields (this workflow): " + filled + "/24\n" +
       "Evidence entries: " + state.entries.length + "\n" +
-      "Reviewer-checked gates: " + gateCount + "/8\n" +
-      "No automated rights clearance or legal opinion has been performed.";
+      "Reviewer-checked gates: " + gateCount + "/10\n" +
+      "General information only. No legal advice, definitive legal conclusion, or automated rights clearance has been provided.";
 
     const reviewed = $("reviewed").checked;
     $("export").disabled = !reviewed;
@@ -165,19 +183,22 @@
     const box = $("record-preview");
     if (!box) return;
     const parts = [];
-    stages.forEach((s, si) => {
-      parts.push("<h3>Stage " + (si + 1) + ": " + escapeHtml(s[0]) + "</h3><dl>");
-      s[2].forEach((label, fi) => {
-        const val = (state.values[si + ":" + fi] || "").trim();
-        parts.push(
-          "<dt>" + escapeHtml(label) + "</dt><dd>" +
-          (val ? escapeHtml(val) : "<span class='empty'>Not recorded</span>") +
-          "</dd>"
-        );
+    MODE_KEYS.forEach((m) => {
+      parts.push("<h2>Workflow: " + escapeHtml(MODES[m].label) + "</h2>");
+      MODES[m].stages.forEach((s, si) => {
+        parts.push("<h3>Stage " + (si + 1) + ": " + escapeHtml(s[0]) + "</h3><dl>");
+        s[2].forEach((label, fi) => {
+          const val = (state.values[m + ":" + si + ":" + fi] || "").trim();
+          parts.push(
+            "<dt>" + escapeHtml(label) + "</dt><dd>" +
+            (val ? escapeHtml(val) : "<span class='empty'>Not recorded</span>") +
+            "</dd>"
+          );
+        });
+        parts.push("</dl>");
       });
-      parts.push("</dl>");
     });
-    parts.push("<h3>Eight review gates</h3><ul>");
+    parts.push("<h3>Ten review gates</h3><ul>");
     gates.forEach((g, i) => {
       const on = !!state.gates[i];
       parts.push("<li>" + escapeHtml(g) + " — " + (on ? "Checked by reviewer" : "Not checked") + "</li>");
@@ -189,7 +210,7 @@
     } else {
       state.entries.forEach((e, i) => {
         parts.push(
-          "<p><strong>Entry " + (i + 1) + "</strong> — " + escapeHtml(e.ref) +
+          "<p><strong>Entry " + (i + 1) + "</strong> <span class='conf'>" + escapeHtml(e.confidence || "Unverified") + "</span> — " + escapeHtml(e.ref) +
           "<br>" + escapeHtml(e.support) +
           (e.addedAt ? "<br><span class='empty'>" + escapeHtml(e.addedAt) + "</span>" : "") +
           "</p>"
@@ -212,7 +233,9 @@
   }
 
   function render() {
-    $("steps").innerHTML = stages
+    MODE_KEYS.forEach((m) => { const b = $("mode-" + m); if (b) b.setAttribute("aria-pressed", String(state.mode === m)); });
+    $("steps").setAttribute("aria-label", MODES[state.mode].label + " stages");
+    $("steps").innerHTML = cur()
       .map((s, i) => {
         const filled = filledCountForStage(i);
         const cls = [
@@ -236,15 +259,15 @@
       b.onclick = () => goToStage(+b.dataset.stage, true);
     });
 
-    const s = stages[state.stage];
-    $("heading").textContent = "Stage " + (state.stage + 1) + ": " + s[0];
+    const s = cur()[state.stage];
+    $("heading").textContent = MODES[state.mode].label + " · Stage " + (state.stage + 1) + ": " + s[0];
     $("help").textContent = s[1];
     $("fields").innerHTML = s[2]
       .map((f, i) => {
-        const key = state.stage + ":" + i;
+        const key = fk(state.stage, i);
         return (
           '<label class="field">' + escapeHtml(f) +
-          '<textarea data-field="' + key + '" id="field-' + key.replace(":", "-") +
+          '<textarea data-field="' + key + '" id="field-' + key.replace(/:/g, "-") +
           '" placeholder="Enter evidence, facts, or explicitly marked uncertainty"></textarea></label>'
         );
       })
@@ -288,7 +311,7 @@
       ? state.entries
           .map(
             (e, i) =>
-              "<p><strong>Entry " + (i + 1) + "</strong> — " + escapeHtml(e.ref) +
+              "<p><strong>Entry " + (i + 1) + "</strong> <span class='conf'>" + escapeHtml(e.confidence || "Unverified") + "</span> — " + escapeHtml(e.ref) +
               "<br>" + escapeHtml(e.support) + "</p>"
           )
           .join("")
@@ -301,7 +324,7 @@
     return {
       ...state,
       reviewAcknowledged: true,
-      disclaimer: "Not legal advice or rights clearance",
+      disclaimer: "General information to help review and manage content rights. Not legal advice or definitive legal conclusions. Results are based on available information, industry practices, and the reviewer's input. For legal advice, consult a qualified attorney.",
       exportedAt: new Date().toISOString(),
     };
   }
@@ -354,6 +377,18 @@
   const loaded = loadState();
   let state = loaded.state;
 
+  function setMode(m) {
+    if (m === state.mode) return;
+    saveFields();
+    state.pos[state.mode] = state.stage;
+    state.mode = m;
+    state.stage = state.pos[m] || 0;
+    record("Switched workflow to " + MODES[m].label);
+    persist();
+    render();
+  }
+  MODE_KEYS.forEach((m) => { const b = $("mode-" + m); if (b) b.onclick = () => setMode(m); });
+
   $("prev").onclick = () => goToStage(state.stage - 1, true);
   $("next").onclick = () => goToStage(state.stage + 1, true);
 
@@ -368,7 +403,7 @@
       return;
     }
     if (err) err.textContent = "";
-    state.entries.push({ ref, support, addedAt: new Date().toISOString() });
+    state.entries.push({ ref, support, confidence: ($("confidence") || {}).value || "Unverified", addedAt: new Date().toISOString() });
     record("Added evidence entry");
     $("evidence").value = "";
     $("support").value = "";

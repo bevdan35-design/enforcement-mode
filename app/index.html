@@ -38,7 +38,15 @@
     </nav>
   </header>
   <div class="wrap">
-    <p class="scope"><strong>TITANIUM V9.1 · Local evidence-first review prototype · Not legal advice.</strong> <strong>Scope:</strong> Register a work, document evidence, draft notices and templates for human review, identify unanswered questions, and keep a record. No automated legal determinations, ownership verification, monitoring, external searches, or sending of notices.</p>
+    <p class="scope"><strong>TITANIUM V9.1 · Local evidence-first review prototype · Not legal advice.</strong> <strong>Scope:</strong> Review new content or keep a record of your own work, document evidence, draft notices and templates for human review, list unanswered questions, and save a record. No automated legal determinations, ownership verification, monitoring, external searches, or sending of notices.</p>
+    <p class="scope">This tool provides general information to help review and manage content rights. It does not provide legal advice or definitive legal conclusions. Results are based on available information, industry practices, and your input. For legal advice, consult a qualified attorney.</p>
+    <div class="modebar">
+      <div class="seg" role="group" aria-label="Choose a workflow">
+        <button type="button" id="mode-review" aria-pressed="true">Review new content<small>Workflow A · Intake → Next Steps</small></button>
+        <button type="button" id="mode-protect" aria-pressed="false">Protect your work<small>Workflow B · Register → Maintain</small></button>
+      </div>
+      <p>Review content first. If you decide to keep it, switch to Protect your work to register and maintain it. Each workflow keeps its own answers; the review gates and evidence log are shared.</p>
+    </div>
     <div id="restore" class="restore" role="status"></div>
     <div class="app-grid">
       <nav class="stage-nav" id="steps" aria-label="Workflow stages"></nav>
@@ -54,7 +62,7 @@
           </div>
         </section>
         <section class="app-panel">
-          <h2>Eight review gates</h2>
+          <h2>Ten review gates</h2>
           <p class="help">Manual checkpoints only. Checking a box records a reviewer assertion, not an independent validation.</p>
           <div id="gates"></div>
         </section>
@@ -62,6 +70,13 @@
           <h2>Evidence and audit trail</h2>
           <label class="field">Evidence reference / source URL / file name
             <input id="evidence" type="text" placeholder="Record where the evidence can be found">
+          </label>
+          <label class="field">Result label (your assessment; nothing is verified automatically)
+            <select id="confidence">
+              <option value="Unverified">Unverified</option>
+              <option value="Estimate">Estimate</option>
+              <option value="Verified">Verified</option>
+            </select>
           </label>
           <label class="field">What does this evidence actually support?
             <textarea id="support"></textarea>

@@ -16,6 +16,12 @@ Content follows Bev's infographic "Slim's Master Prompt V9.1 Titanium · Executi
 
 Honesty notes: core-function cards are tagged "In local demo", "Demo records", "Partly in demo" or "Planned". The dashboard is a concept illustration, not a built app. Monitoring, notice generation, and sending are not implemented. The demo's saved-session key is now `enforcement-mode-session-v2` because the stage fields changed. Pre-update backup: `/workspace/sites/_backup-enforcement-mode-pre-infographic-20261202/`.
 
+## Second infographic (added)
+
+Bev chose "Show both workflows". The site now has **Workflow A, Review new content** (Intake, Analysis, Risk Check, Options, Document, Next Steps) and **Workflow B, Protect your work** (Register, Document, Protect, Monitor, Enforce, Maintain), connected as "review first, then register and maintain". Gates merged to **ten** (the two eight-gate lists overlap on six). The disclaimer uses the corrected wording: "This tool provides general information to help review and manage content rights. It does not provide legal advice or definitive legal conclusions. Results are based on available information, industry practices, and your input. For legal advice, consult a qualified attorney."
+
+The demo has a workflow toggle (default: review), a Verified / Estimate / Unverified label on each evidence entry (chosen by the reviewer), and a v3 session key (`enforcement-mode-session-v3`). The build & test plan statuses (Build v1.0 Done, Test v1.0 In Progress, etc.) come from the infographic and are unverified by us. Backup: `/workspace/sites/_backup-enforcement-mode-pre-second-infographic-20261202/`.
+
 ## Run locally
 
 From this folder:
