@@ -745,3 +745,41 @@ pre.summary, pre#summary {
 .field select { display: block; margin-top: 6px; width: 100%; background: var(--ink); color: var(--parchment); border: 1px solid var(--hairline); border-radius: 10px; padding: 10px 12px; }
 .conf { display: inline-block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; border: 1px solid var(--gold); color: var(--gold-hi); border-radius: 999px; padding: 1px 9px; margin-left: 6px; }
 .ph b { font-variant-numeric: lining-nums; }
+
+/* PWA install prompt — discreet, dismissable */
+.install-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px var(--gutter);
+  background: var(--raised);
+  border-bottom: 1px solid var(--hairline-dim);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.install-bar[hidden] { display: none !important; }
+.install-bar p { margin: 0; flex: 1; }
+.install-action {
+  background: var(--gold);
+  color: var(--btn-text);
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  padding: 7px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.install-action:hover { background: #D4B36A; }
+.install-dismiss {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px 6px;
+  line-height: 1;
+}
+.install-dismiss:hover { color: var(--parchment); }
+@media (display-mode: standalone) {
+  .install-bar { display: none !important; }
+}

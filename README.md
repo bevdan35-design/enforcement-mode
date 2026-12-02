@@ -22,6 +22,13 @@ Bev chose "Show both workflows". The site now has **Workflow A, Review new conte
 
 The demo has a workflow toggle (default: review), a Verified / Estimate / Unverified label on each evidence entry (chosen by the reviewer), and a v3 session key (`enforcement-mode-session-v3`). The build & test plan statuses (Build v1.0 Done, Test v1.0 In Progress, etc.) come from the infographic and are unverified by us. Backup: `/workspace/sites/_backup-enforcement-mode-pre-second-infographic-20261202/`.
 
+
+## Installable app (PWA)
+
+The site is a Progressive Web App. On a supported browser you can install it from the Install button, or on iPhone and iPad use Share → Add to Home Screen. It still runs in the browser, stores data on the device, and is not a store-listed app yet. The service worker caches the site shell for offline use; bump the `CACHE` name in `sw.js` when the shell files change.
+
+Store packaging notes (Android TWA, iOS Capacitor) live in `/workspace/app-store/enforcement-mode/` and have not been published.
+
 ## Run locally
 
 From this folder:
