@@ -4,60 +4,51 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "enforcement-mode-session";
+  const STORAGE_KEY = "enforcement-mode-session-v2";
 
   const stages = [
     [
-      "Intake",
-      "Record the work, intended use, claimant, and context.",
-      ["Work title", "Work type", "Claimed creator or rights holder", "Intended use"],
+      "Register",
+      "Log the work: title, date, and version. This is a record of your claim, not proof of ownership.",
+      ["Work title", "Date (created or first logged)", "Version", "Claimed creator or rights holder"],
     ],
     [
-      "Analysis",
-      "Document source and comparison facts; do not infer ownership from a name.",
-      ["Source material", "Material being compared", "Relevant dates", "Known permissions"],
+      "Document",
+      "Capture creation evidence: drafts, files, and metadata. Record what exists; do not infer ownership from a name.",
+      ["Drafts and files (names and locations)", "Metadata captured (dates, software, file details)", "Collaborators or third-party material", "Known permissions or licenses"],
     ],
     [
-      "Risk questions",
-      "Identify unresolved copyright, licensing, trademark, privacy, and attribution questions.",
-      ["Potential concerns", "Missing evidence", "Jurisdiction (if known)", "Questions for qualified counsel"],
+      "Protect",
+      "Prepare a copyright notice and rights statement to apply to the work. Drafts only; nothing is filed or registered.",
+      ["Draft copyright notice", "Draft rights statement", "Where the notice will appear", "Questions for qualified counsel"],
     ],
     [
-      "Options",
-      "Record possible paths without presenting them as legal conclusions.",
-      ["Permission or license route", "Alternative content route", "Further research needed", "Decision owner"],
+      "Monitor",
+      "Track where the work is used and note potential misuse you find yourself. No automatic searching happens here.",
+      ["Where the work is used or published", "Potential misuse observed (describe with source)", "Date found and evidence reference", "Follow-up needed"],
     ],
     [
-      "Documentation",
-      "Preserve the reasoning, source references, and reviewer notes.",
-      ["Evidence summary", "Reviewer notes", "Uncertainties", "Proposed decision"],
+      "Enforce",
+      "Prepare a notice or takedown request from a template. Records and drafts only: it is never sent for you, and a person or qualified professional must review it first.",
+      ["Notice or takedown draft (from template)", "Recipient or platform", "Evidence to attach", "Release decision (human only)"],
     ],
     [
-      "Next steps",
-      "Assign follow-up, approval, and publication readiness checks.",
-      ["Next action", "Responsible person", "Due date", "Release decision (human only)"],
+      "Maintain",
+      "Update, archive, and preserve versions so the record stays current.",
+      ["Version archived", "Archive location", "Next review or update date", "Responsible person"],
     ],
   ];
 
   const gates = [
-    "Truth / factual support",
-    "Function / usability",
-    "Resilience / repeatability",
-    "Experience / clarity",
-    "Design / accessibility",
-    "Rights / compliance questions",
-    "Evidence / provenance",
-    "Asset preservation / continuity",
+    "Truth: source and claim verification",
+    "Function: does it work as intended?",
+    "Resilience: can it withstand misuse, change, or error?",
+    "Experience: clear, useful, and age-appropriate",
+    "Design: professional, accessible, and on-brand",
+    "Business Value: real need and market potential",
+    "Future Value: long-term impact and scalability",
+    "Asset Preservation: version control and asset register",
   ];
-
-  const landingHelp = {
-    0: "Describe the work, its origin, and intended use.",
-    1: "Record the content type and known sources.",
-    2: "Flag unresolved permissions and rights issues.",
-    3: "Document possible next steps and alternatives.",
-    4: "Attach descriptions, source links, and findings.",
-    5: "Prepare a record for human review.",
-  };
 
   const $ = (id) => document.getElementById(id);
 

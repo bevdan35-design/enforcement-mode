@@ -10,6 +10,12 @@ Enforcement Mode is a local, browser-only tool for organizing creative-work evid
 
 It is a prototype demonstration. It does not offer accounts, payment, legal advice, ownership verification, infringement determinations, legal protection, or copyright filings.
 
+## Source of truth
+
+Content follows Bev's infographic "Slim's Master Prompt V9.1 Titanium · Executive Intelligence Operating System · Enforcement Mode" (transcribed by the parent agent, not seen directly): tagline Protect • Verify • Enforce • Preserve; eight core functions; six-stage copyright workflow (Register, Document, Protect, Monitor, Enforce, Maintain); eight review gates; Evidence-First Interface app concept; roadmap chips. Generations of Faith and the ad-trailer storyboard are intentionally left out.
+
+Honesty notes: core-function cards are tagged "In local demo", "Demo records", "Partly in demo" or "Planned". The dashboard is a concept illustration, not a built app. Monitoring, notice generation, and sending are not implemented. The demo's saved-session key is now `enforcement-mode-session-v2` because the stage fields changed. Pre-update backup: `/workspace/sites/_backup-enforcement-mode-pre-infographic-20261202/`.
+
 ## Run locally
 
 From this folder:

@@ -138,7 +138,7 @@ button, input, textarea, select { font: inherit; }
 .skip {
   position: absolute;
   left: 12px;
-  top: -40px;
+  top: -80px;
   background: var(--gold);
   color: var(--btn-text);
   padding: 8px 12px;
@@ -633,4 +633,46 @@ pre.summary, pre#summary {
   .record-fold { border: 0; background: transparent; padding: 0; }
   .record-fold summary { display: none !important; }
   .record-fold .record-preview { display: block !important; }
+}
+
+/* Infographic update */
+.masthead { margin: 0; padding: 18px 0 0; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 650; }
+.masthead span { color: var(--gold); margin: 0 4px; }
+.hero { min-height: 0; padding: 36px 0 64px; }
+.tagline { font-family: var(--font-display); font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 600; color: var(--gold-hi); margin: 0 0 6px; letter-spacing: 0.01em; }
+.domains { color: var(--muted); font-size: 0.9rem; letter-spacing: 0.08em; margin: 0 0 22px; }
+.section-head .sub { color: var(--muted); margin: 0; }
+.section-head { max-width: 46rem; }
+.cards-4 { grid-template-columns: repeat(4, 1fr); }
+.card .tag { display: inline-block; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--gold-hi); border: 1px solid var(--hairline); border-radius: 999px; padding: 3px 10px; margin-bottom: 12px; }
+.card.func p { font-size: 0.95rem; }
+.card.gate { position: relative; }
+.card.gate .gnum { display: block; font-family: var(--font-mono); font-size: 0.78rem; color: var(--gold); margin-bottom: 8px; }
+.card.gate p { font-size: 0.95rem; }
+.devices { display: flex; align-items: flex-end; justify-content: center; gap: clamp(20px, 5vw, 56px); padding: 36px 20px; background: var(--panel); border: 1px solid var(--hairline); border-radius: var(--radius); }
+.devices .screen { background: var(--ink); border: 1px solid var(--hairline); padding: 12px; }
+.devices .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--hairline); padding-bottom: 8px; margin-bottom: 10px; font-size: 0.72rem; }
+.devices .bar b { font-family: var(--font-display); font-size: 0.95rem; color: var(--parchment); }
+.devices .bar i { color: var(--muted); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; }
+.devices .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.devices .tile { display: grid; place-items: center; text-align: center; min-height: 64px; background: var(--raised); border: 1px solid var(--hairline); border-top: 2px solid var(--gold); border-radius: 6px; font-size: 0.78rem; font-weight: 700; color: var(--parchment); padding: 6px 2px; }
+.laptop { flex: 1 1 520px; max-width: 560px; }
+.laptop .screen { border-radius: 10px 10px 0 0; border-width: 6px; border-color: var(--hairline); }
+.laptop .base { height: 12px; background: var(--hairline); border-radius: 0 0 14px 14px; margin: 0 -22px; }
+.phone { flex: 0 0 190px; }
+.phone .screen { border-radius: 24px; border-width: 6px; border-color: var(--hairline); padding: 18px 10px 20px; }
+.phone .tiles { grid-template-columns: repeat(2, 1fr); }
+.phone .tile { min-height: 58px; font-size: 0.74rem; }
+.center-cta { text-align: center; margin: 28px 0 0; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { border: 1px solid var(--hairline); background: var(--raised); color: var(--parchment); border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 0.95rem; }
+.chips li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: 9px; vertical-align: middle; }
+@media (max-width: 1100px) { .cards-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) {
+  .cards-4 { grid-template-columns: 1fr; }
+  .devices { flex-direction: column; align-items: center; padding: 24px 14px; }
+  .laptop { flex: none; width: 100%; }
+  .phone { flex: none; width: 200px; }
+  .masthead { letter-spacing: 0.08em; }
+  nav.site-nav { gap: 16px; }
 }
