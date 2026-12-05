@@ -1,6 +1,6 @@
 /* Enforcement Mode service worker — caches the site shell for offline use.
    Bump CACHE when the shell files change so clients replace the old cache. */
-const CACHE = "enforcement-mode-pwa-v1";
+const CACHE = "enforcement-mode-pwa-v2";
 const SHELL = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const SHELL = [
   "./app/",
   "./app/index.html",
   "./css/styles.css",
+  "./css/luxury.css",
   "./js/app.js",
   "./js/pwa.js",
   "./manifest.webmanifest",
@@ -26,6 +27,10 @@ const SHELL = [
   "./fonts/karla-latin-wght-italic.woff2",
   "./fonts/karla-latin-ext-wght-normal.woff2",
   "./fonts/karla-latin-ext-wght-italic.woff2",
+  "./fonts/cinzel-latin-wght-normal.woff2",
+  "./fonts/cinzel-latin-ext-wght-normal.woff2",
+  "./fonts/jost-latin-wght-normal.woff2",
+  "./fonts/jost-latin-ext-wght-normal.woff2",
   "./fonts/ibm-plex-mono-latin-400-normal.woff2",
   "./fonts/ibm-plex-mono-latin-500-normal.woff2",
 ];
