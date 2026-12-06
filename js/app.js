@@ -66,23 +66,58 @@
   const cur = () => MODES[state.mode].stages;
   const fk = (si, fi) => state.mode + ":" + si + ":" + fi;
 
+  const CONFIDENCE = ["Unverified", "Estimate", "Verified"];
+  const VALUE_KEY = /^(review|protect):[0-5]:[0-3]$/;
+  const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
+
+  /* Copy only known, well-formed parts of a record into a fresh state.
+     Anything unexpected is dropped, never trusted. */
+  function sanitizeRecord(parsed) {
+    const state = defaultState();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return state;
+    if (MODE_KEYS.includes(parsed.mode)) state.mode = parsed.mode;
+    if (parsed.pos && typeof parsed.pos === "object") {
+      MODE_KEYS.forEach((m) => { if (Number.isInteger(parsed.pos[m]) && parsed.pos[m] >= 0 && parsed.pos[m] <= 5) state.pos[m] = parsed.pos[m]; });
+    }
+    if (Number.isInteger(parsed.stage) && parsed.stage >= 0 && parsed.stage <= 5) state.stage = parsed.stage;
+    if (parsed.values && typeof parsed.values === "object") {
+      Object.keys(parsed.values).forEach((k) => {
+        if (VALUE_KEY.test(k) && typeof parsed.values[k] === "string") state.values[k] = parsed.values[k];
+      });
+    }
+    if (parsed.gates && typeof parsed.gates === "object") {
+      Object.keys(parsed.gates).forEach((k) => {
+        const i = Number(k);
+        if (Number.isInteger(i) && i >= 0 && i < gates.length && parsed.gates[k] === true) state.gates[i] = true;
+      });
+    }
+    if (Array.isArray(parsed.entries)) {
+      parsed.entries.forEach((e) => {
+        if (!e || typeof e !== "object" || typeof e.ref !== "string" || typeof e.support !== "string") return;
+        if (!e.ref.trim() || !e.support.trim()) return;
+        state.entries.push({
+          ref: e.ref,
+          support: e.support,
+          confidence: CONFIDENCE.includes(e.confidence) ? e.confidence : "Unverified",
+          addedAt: typeof e.addedAt === "string" ? e.addedAt : new Date().toISOString(),
+        });
+      });
+    }
+    if (Array.isArray(parsed.log)) {
+      parsed.log.forEach((l) => {
+        if (l && typeof l === "object" && typeof l.at === "string" && typeof l.action === "string") state.log.push({ at: l.at, action: l.action });
+      });
+    }
+    return state;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { state: defaultState(), restored: false };
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return { state: defaultState(), restored: false };
-      const state = defaultState();
-      if (MODE_KEYS.includes(parsed.mode)) state.mode = parsed.mode;
-      if (parsed.pos && typeof parsed.pos === "object") {
-        MODE_KEYS.forEach((m) => { if (Number.isInteger(parsed.pos[m]) && parsed.pos[m] >= 0 && parsed.pos[m] <= 5) state.pos[m] = parsed.pos[m]; });
-      }
-      if (Number.isInteger(parsed.stage) && parsed.stage >= 0 && parsed.stage <= 5) state.stage = parsed.stage;
-      if (parsed.values && typeof parsed.values === "object") state.values = parsed.values;
-      if (parsed.gates && typeof parsed.gates === "object") state.gates = parsed.gates;
-      if (Array.isArray(parsed.entries)) state.entries = parsed.entries;
-      if (Array.isArray(parsed.log)) state.log = parsed.log;
-      return { state, restored: true };
+      return { state: sanitizeRecord(parsed), restored: true };
     } catch (err) {
       return { state: defaultState(), restored: false };
     }
@@ -415,6 +450,75 @@
   $("export").onclick = exportRecord;
   if ($("copy")) $("copy").onclick = copyRecord;
   if ($("print")) $("print").onclick = () => { const fold = $("record-fold"); if (fold) fold.open = true; window.print(); };
+
+
+  /* Import: accepts an exported record, a blank record, or a PDF field map
+     (uses its toolRecordTemplate). Review acknowledgment is never imported. */
+  function showBanner(html, isError) {
+    const banner = $("restore");
+    if (!banner) { alert(html.replace(/<[^>]+>/g, "")); return; }
+    banner.innerHTML = html;
+    banner.classList.toggle("is-error", !!isError);
+    banner.classList.add("is-visible");
+    if (banner.scrollIntoView) banner.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function sessionHasContent() {
+    return Object.values(state.values).some((v) => v && String(v).trim()) ||
+      state.entries.length > 0 || Object.values(state.gates).some(Boolean);
+  }
+
+  function importRecordText(text, fileName) {
+    let parsed;
+    try { parsed = JSON.parse(text); } catch (err) {
+      showBanner("<strong>Import failed.</strong> " + escapeHtml(fileName) + " is not valid JSON. Nothing was changed.", true);
+      return;
+    }
+    if (parsed && typeof parsed === "object" && parsed.toolRecordTemplate && typeof parsed.toolRecordTemplate === "object") {
+      parsed = parsed.toolRecordTemplate;
+    }
+    const looksLikeRecord = parsed && typeof parsed === "object" && !Array.isArray(parsed) &&
+      ("values" in parsed || "entries" in parsed || "gates" in parsed || "mode" in parsed);
+    if (!looksLikeRecord) {
+      showBanner("<strong>Import failed.</strong> " + escapeHtml(fileName) + " is not an Enforcement Mode record. Nothing was changed.", true);
+      return;
+    }
+    if (sessionHasContent() && !confirm("Replace the current session with " + fileName + "? Fields, evidence, and gates in this browser will be overwritten.")) return;
+
+    const next = sanitizeRecord(parsed);
+    state = next;
+    $("reviewed").checked = false;
+    record("Imported record from " + fileName);
+    persist();
+    render();
+
+    const filled = Object.values(state.values).filter((v) => v && v.trim()).length;
+    const gateCount = Object.values(state.gates).filter(Boolean).length;
+    const blank = !filled && !state.entries.length && !gateCount;
+    showBanner(
+      "<strong>" + (blank ? "Blank record loaded." : "Record imported.") + "</strong> " +
+      escapeHtml(fileName) + ": " + filled + " fields, " + state.entries.length + " evidence entries, " + gateCount + "/10 gates. " +
+      "Export stays locked until you acknowledge the human-review statement.",
+      false
+    );
+  }
+
+  if ($("import") && $("import-file")) {
+    $("import").onclick = () => $("import-file").click();
+    $("import-file").onchange = () => {
+      const f = $("import-file").files && $("import-file").files[0];
+      $("import-file").value = "";
+      if (!f) return;
+      if (f.size > MAX_IMPORT_BYTES) {
+        showBanner("<strong>Import failed.</strong> " + escapeHtml(f.name) + " is larger than 2 MB. Nothing was changed.", true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => importRecordText(String(reader.result || ""), f.name);
+      reader.onerror = () => showBanner("<strong>Import failed.</strong> The file could not be read. Nothing was changed.", true);
+      reader.readAsText(f);
+    };
+  }
 
   $("reset").onclick = () => {
     if (confirm("Clear this session? Unsaved information will be lost.")) {

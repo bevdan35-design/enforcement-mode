@@ -562,6 +562,9 @@ button.tool:disabled { opacity: 0.45; cursor: not-allowed; }
   display: none;
 }
 .restore.is-visible { display: block; }
+.restore.is-error { border-left: 3px solid var(--alert); color: var(--parchment, inherit); }
+.import-help { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+.import-help a { color: var(--gold-hi, inherit); }
 pre.summary, pre#summary {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -585,7 +588,7 @@ pre.summary, pre#summary {
 
 /* Print */
 @media print {
-  body::before, .site-header, .actions, .controls, button, .stage-nav, .skip, .restore { display: none !important; }
+  body::before, .site-header, .actions, .controls, button, .stage-nav, .skip, .restore, .import-help { display: none !important; }
   body, body.app { background: white; color: #0B0B0C; }
   .app-grid { display: block; }
   .app-panel, .panel, .notice, .scope { background: white; border-color: #2A2A2E; color: #0B0B0C; box-shadow: none; }
