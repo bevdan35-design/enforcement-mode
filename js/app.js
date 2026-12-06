@@ -468,7 +468,7 @@
       state.entries.length > 0 || Object.values(state.gates).some(Boolean);
   }
 
-  function importRecordText(text, fileName) {
+  function importRecordText(text, fileName, skipped) {
     let parsed;
     try { parsed = JSON.parse(text); } catch (err) {
       showBanner("<strong>Import failed.</strong> " + escapeHtml(fileName) + " is not valid JSON. Nothing was changed.", true);
@@ -498,9 +498,72 @@
     showBanner(
       "<strong>" + (blank ? "Blank record loaded." : "Record imported.") + "</strong> " +
       escapeHtml(fileName) + ": " + filled + " fields, " + state.entries.length + " evidence entries, " + gateCount + "/10 gates. " +
+      (skipped && skipped.length ? "Skipped evidence cards missing a reference or support text: " + escapeHtml(skipped.join(", ")) + ". " : "") +
       "Export stays locked until you acknowledge the human-review statement.",
       false
     );
+  }
+
+  /* Filled TITANIUM V9.1 PDF -> app record. Reads only APP-tagged fields
+     (protect:S:F, gate:N, entry:N:*). pdf-lib is loaded on first use. */
+  const MAX_PDF_BYTES = 10 * 1024 * 1024;
+  let pdfLibPromise = null;
+  function loadPdfLib() {
+    if (window.PDFLib) return Promise.resolve(window.PDFLib);
+    if (!pdfLibPromise) {
+      pdfLibPromise = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = new URL("../js/vendor/pdf-lib.min.js", document.baseURI).href;
+        s.onload = () => (window.PDFLib ? resolve(window.PDFLib) : reject(new Error("PDF reader unavailable")));
+        s.onerror = () => { pdfLibPromise = null; reject(new Error("PDF reader could not load")); };
+        document.head.appendChild(s);
+      });
+    }
+    return pdfLibPromise;
+  }
+
+  async function pdfToRecord(buffer) {
+    const PDFLib = await loadPdfLib();
+    const doc = await PDFLib.PDFDocument.load(buffer, { ignoreEncryption: false, updateMetadata: false });
+    const form = doc.getForm();
+    const byName = {};
+    form.getFields().forEach((f) => { byName[f.getName()] = f; });
+    const read = (name) => {
+      const f = byName[name];
+      if (!f) return "";
+      if (f instanceof PDFLib.PDFTextField) return (f.getText() || "").trim();
+      if (f instanceof PDFLib.PDFDropdown) return ((f.getSelected() || [])[0] || "").trim();
+      return "";
+    };
+    const isChecked = (name) => byName[name] instanceof PDFLib.PDFCheckBox && byName[name].isChecked();
+    const mapped = Object.keys(byName).filter((n) => /^(protect:[0-5]:[0-3]|gate:\d+|entry:\d+:(ref|support|confidence))$/.test(n));
+    if (!mapped.length) return { error: "has no TITANIUM V9.1 app fields" };
+    const rec = { mode: "protect", stage: 0, pos: { review: 0, protect: 0 }, values: {}, gates: {}, entries: [], log: [] };
+    for (let si = 0; si < 6; si++) for (let fi = 0; fi < 4; fi++) rec.values["protect:" + si + ":" + fi] = read("protect:" + si + ":" + fi);
+    for (let g = 0; g < gates.length; g++) if (isChecked("gate:" + g)) rec.gates[g] = true;
+    const skipped = [];
+    for (let n = 1; byName["entry:" + n + ":ref"]; n++) {
+      const ref = read("entry:" + n + ":ref"), support = read("entry:" + n + ":support");
+      if (ref && support) rec.entries.push({ ref, support, confidence: read("entry:" + n + ":confidence") || "Unverified", addedAt: new Date().toISOString() });
+      else if (ref || support) skipped.push("E-" + String(n).padStart(3, "0"));
+    }
+    return { rec, skipped };
+  }
+
+  async function importPdfFile(f) {
+    let result;
+    try {
+      result = await pdfToRecord(await f.arrayBuffer());
+    } catch (err) {
+      showBanner("<strong>Import failed.</strong> " + escapeHtml(f.name) + " could not be read as a fillable PDF" +
+        (/encrypt/i.test(String(err && err.message)) ? " (it is password-protected)" : "") + ". Nothing was changed.", true);
+      return;
+    }
+    if (result.error) {
+      showBanner("<strong>Import failed.</strong> " + escapeHtml(f.name) + " " + result.error + ". Nothing was changed.", true);
+      return;
+    }
+    importRecordText(JSON.stringify(result.rec), f.name, result.skipped);
   }
 
   if ($("import") && $("import-file")) {
@@ -509,6 +572,14 @@
       const f = $("import-file").files && $("import-file").files[0];
       $("import-file").value = "";
       if (!f) return;
+      if (/\.pdf$/i.test(f.name) || f.type === "application/pdf") {
+        if (f.size > MAX_PDF_BYTES) {
+          showBanner("<strong>Import failed.</strong> " + escapeHtml(f.name) + " is larger than 10 MB. Nothing was changed.", true);
+          return;
+        }
+        importPdfFile(f);
+        return;
+      }
       if (f.size > MAX_IMPORT_BYTES) {
         showBanner("<strong>Import failed.</strong> " + escapeHtml(f.name) + " is larger than 2 MB. Nothing was changed.", true);
         return;
