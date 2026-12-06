@@ -111,6 +111,17 @@ Imports are validated field by field. Unknown keys, invalid gates, and empty evi
 
 ## Fillable review PDF
 
+### Download
+
+| File | In this repo | Direct download | Live site |
+|---|---|---|---|
+| Fillable review PDF | [titanium-v9.1-copyright-evidence-review.pdf](assets/titanium-v9.1-copyright-evidence-review.pdf) | [Download](https://raw.githubusercontent.com/bevdan35-design/enforcement-mode/main/assets/titanium-v9.1-copyright-evidence-review.pdf) | [Open](https://enforcement-mode.bevdan35.workers.dev/assets/titanium-v9.1-copyright-evidence-review.pdf) |
+| Field map (JSON) | [titanium-v9.1-field-map.json](assets/titanium-v9.1-field-map.json) | [Download](https://raw.githubusercontent.com/bevdan35-design/enforcement-mode/main/assets/titanium-v9.1-field-map.json) | [Open](https://enforcement-mode.bevdan35.workers.dev/assets/titanium-v9.1-field-map.json) |
+| PDF-to-record converter | [pdf_to_record.py](tools/pdf_to_record.py) | [Download](https://raw.githubusercontent.com/bevdan35-design/enforcement-mode/main/tools/pdf_to_record.py) | Not deployed (repo only) |
+
+Direct-download links point at `main` and work once this change is merged. Live-site links work after the site redeploys.
+The app also links the PDF and field map under **Import JSON record**.
+
 `assets/titanium-v9.1-copyright-evidence-review.pdf` is a 19-page fillable version of the TITANIUM V9.1
 Copyright Evidence Review Template (727 fields). Fields tagged **APP** use this tool's exact record keys:
 the 24 Protect your work fields (`protect:S:F`), the ten gates (`gate:N`) and ten evidence cards
