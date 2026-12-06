@@ -98,3 +98,13 @@ All real copy, pricing, disclaimers, stage names, field labels, gate names, and 
 ## Quality checklist
 
 See the notes in the handoff for what was tested locally versus what remains unverified on a live host.
+
+## Importing a record
+
+Use **Import JSON record** in the Human review & export step to load:
+
+- the blank record at `assets/blank-record.json` (also linked in the app),
+- a record previously exported from the app (`enforcement-review.json`), or
+- the TITANIUM V9.1 PDF field map (its `toolRecordTemplate` is used).
+
+Imports are validated field by field. Unknown keys, invalid gates, and empty evidence entries are dropped, and unknown confidence levels become `Unverified`. Importing never unlocks export: the human-review acknowledgment is cleared and must be checked again. Files over 2 MB are rejected, and replacing a session that has content asks for confirmation first. Data stays in the browser.

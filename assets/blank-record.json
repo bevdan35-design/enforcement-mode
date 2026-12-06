@@ -1,0 +1,51 @@
+{
+  "mode": "protect",
+  "stage": 0,
+  "pos": {
+    "review": 0,
+    "protect": 0
+  },
+  "values": {
+    "protect:0:0": "",
+    "protect:0:1": "",
+    "protect:0:2": "",
+    "protect:0:3": "",
+    "protect:1:0": "",
+    "protect:1:1": "",
+    "protect:1:2": "",
+    "protect:1:3": "",
+    "protect:2:0": "",
+    "protect:2:1": "",
+    "protect:2:2": "",
+    "protect:2:3": "",
+    "protect:3:0": "",
+    "protect:3:1": "",
+    "protect:3:2": "",
+    "protect:3:3": "",
+    "protect:4:0": "",
+    "protect:4:1": "",
+    "protect:4:2": "",
+    "protect:4:3": "",
+    "protect:5:0": "",
+    "protect:5:1": "",
+    "protect:5:2": "",
+    "protect:5:3": ""
+  },
+  "gates": {
+    "0": false,
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false
+  },
+  "entries": [],
+  "log": [],
+  "reviewAcknowledged": false,
+  "disclaimer": "General information to help review and manage content rights. Not legal advice or definitive legal conclusions. Results are based on available information, industry practices, and the reviewer's input. For legal advice, consult a qualified attorney.",
+  "exportedAt": null
+}
