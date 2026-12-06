@@ -108,3 +108,22 @@ Use **Import JSON record** in the Human review & export step to load:
 - the TITANIUM V9.1 PDF field map (its `toolRecordTemplate` is used).
 
 Imports are validated field by field. Unknown keys, invalid gates, and empty evidence entries are dropped, and unknown confidence levels become `Unverified`. Importing never unlocks export: the human-review acknowledgment is cleared and must be checked again. Files over 2 MB are rejected, and replacing a session that has content asks for confirmation first. Data stays in the browser.
+
+## Fillable review PDF
+
+`assets/titanium-v9.1-copyright-evidence-review.pdf` is a 19-page fillable version of the TITANIUM V9.1
+Copyright Evidence Review Template (727 fields). Fields tagged **APP** use this tool's exact record keys:
+the 24 Protect your work fields (`protect:S:F`), the ten gates (`gate:N`) and ten evidence cards
+(`entry:N:ref`, `entry:N:support`, `entry:N:confidence`). Fields starting with `pdf:` stay in the PDF.
+
+`assets/titanium-v9.1-field-map.json` lists every PDF field and includes a blank app record
+(`toolRecordTemplate`), so it can be loaded with **Import JSON record**.
+
+To move a filled PDF into the app:
+
+```
+pip install pypdf
+python tools/pdf_to_record.py filled.pdf enforcement-review-from-pdf.json
+```
+
+Then import the JSON file. The PDF's human-review acknowledgment is never carried over; re-check it in the app before exporting.
