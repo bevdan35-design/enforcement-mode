@@ -96,8 +96,8 @@
           <p class="status" id="look-plan" role="status" aria-live="polite"></p>
           <div class="unlock-box" id="unlock-box" hidden>
             <h3 class="look-sub">Unlock unlimited searches</h3>
-            <p>Your free search is used. Unlock unlimited copy searches for <strong>$35, one time</strong>. No monthly charge.</p>
-            <a class="btn" id="unlock-buy" target="_blank" rel="noopener noreferrer">Buy unlock · $35</a>
+            <p>Your free search is used. Unlock unlimited copy searches for <strong>$10, one time (launch price)</strong>. No monthly charge.</p>
+            <a class="btn" id="unlock-buy" target="_blank" rel="noopener noreferrer">Buy unlock · $10</a>
             <div class="field">
               <label for="unlock-code">Already bought? Enter your unlock code</label>
               <input type="text" id="unlock-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EM-XXXX-XXXX-XXXX">
@@ -543,7 +543,7 @@
     @media print { .unlock-box, #look-plan { display: none !important; } }
   </style>
   <script>
-  /* One free copy search, then a one-time $35 unlock. The lock lives in this browser only (a soft lock). */
+  /* One free copy search, then a one-time $10 unlock. The lock lives in this browser only (a soft lock). */
   (function () {
     "use strict";
     var BUY_URL = "https://titaniumstudio3.gumroad.com/l/ffastv"; /* replace with the Gumroad product link */
@@ -565,7 +565,7 @@
       var free = get(FREE_KEY);
       if (unlocked()) { plan.className = "status ok"; plan.textContent = "Unlimited searches unlocked in this browser."; box.hidden = true; $("lookup").classList.remove("locked"); return; }
       if (!free) { plan.className = "status ok"; plan.textContent = "Your first search is free. Every button below works for that one line or title."; box.hidden = true; $("lookup").classList.remove("locked"); return; }
-      if (free === current()) { plan.className = "status ok"; plan.textContent = "You're on your free search. Every button works for this line or title. A new one needs the $35 unlock."; box.hidden = false; $("lookup").classList.remove("locked"); return; }
+      if (free === current()) { plan.className = "status ok"; plan.textContent = "You're on your free search. Every button works for this line or title. A new one needs the $10 unlock."; box.hidden = false; $("lookup").classList.remove("locked"); return; }
       plan.className = "status warning"; plan.textContent = "Your free search is used. Unlock to search a new line, title, or picture.";
       box.hidden = false; $("lookup").classList.add("locked");
     }

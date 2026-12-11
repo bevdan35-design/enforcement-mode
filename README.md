@@ -83,7 +83,7 @@ All real copy, pricing, disclaimers, stage names, field labels, gate names, and 
 - Evidence entries requiring both a reference and a support explanation
 - Human-review checkbox required before export
 - Download filename `enforcement-review.json` with `reviewAcknowledged`, `disclaimer: "Not legal advice or rights clearance"`, `exportedAt`, plus `stage`, `values`, `gates`, `entries`, and `log`
-- $35 one time to unlock unlimited copy searches after one free search (Gumroad). The lock is browser-only (soft); clearing site data gives another free search.
+- $10 one time (launch price) to unlock unlimited copy searches after one free search (Gumroad). The lock is browser-only (soft); clearing site data gives another free search.
 - “Slim's TITANIUM V9.1” and prototype footer
 - No accounts, payments, invented stats, testimonials, or social handles
 
