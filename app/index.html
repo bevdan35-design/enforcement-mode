@@ -93,6 +93,19 @@
             <input type="text" id="look-creator" placeholder="Your name or pen name">
           </label>
           <p class="status warning" id="look-status" role="status" aria-live="polite">Add a line or a title to turn on the searches.</p>
+          <p class="status" id="look-plan" role="status" aria-live="polite"></p>
+          <div class="unlock-box" id="unlock-box" hidden>
+            <h3 class="look-sub">Unlock unlimited searches</h3>
+            <p>Your free search is used. Unlock unlimited copy searches for <strong>$10, one time (launch price)</strong>. No monthly charge.</p>
+            <a class="btn" id="unlock-buy" target="_blank" rel="noopener noreferrer">Buy unlock · $10</a>
+            <div class="field">
+              <label for="unlock-code">Already bought? Enter your unlock code</label>
+              <input type="text" id="unlock-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EM-XXXX-XXXX-XXXX">
+            </div>
+            <button type="button" class="tool" id="unlock-go">Unlock</button>
+            <p class="error" id="unlock-error" role="alert"></p>
+            <p class="unlock-fine">Payment is handled by Gumroad, and your code is on your Gumroad receipt. The unlock is saved in this browser, so enter your code again on a new phone or browser.</p>
+          </div>
           <div class="look-grid" id="look-links">
             <a class="look-btn" data-engine="google" target="_blank" rel="noopener noreferrer">Google<small>exact words</small></a>
             <a class="look-btn" data-engine="bing" target="_blank" rel="noopener noreferrer">Bing<small>exact words</small></a>
@@ -222,7 +235,7 @@
       </main>
     </div>
   </div>
-  <footer class="site-footer">Enforcement Mode · Prototype website · TITANIUM V9.1 · No live billing or hosted account system</footer>
+  <footer class="site-footer">Enforcement Mode · Prototype website · TITANIUM V9.1 · One-time unlock through Gumroad</footer>
   <script src="../js/app.js"></script>
   
   <style>
@@ -519,6 +532,70 @@
     $("look-save").addEventListener("click", saveFound);
     $("look-takedown").addEventListener("click", startTakedown);
     refresh();
+  })();
+  </script>
+  <style>
+    #look-plan:empty { display: none; }
+    .unlock-box { border: 1px solid var(--gold); border-radius: 12px; padding: 14px 16px; margin: 8px 0 16px; background: var(--ink); }
+    .unlock-box .btn { display: inline-block; margin: 6px 0 12px; }
+    .unlock-box .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+    .unlock-fine { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+    #lookup.locked .look-btn { opacity: 0.45; }
+    @media print { .unlock-box, #look-plan { display: none !important; } }
+  </style>
+  <script>
+  /* One free copy search, then a one-time $10 unlock. The lock lives in this browser only (a soft lock). */
+  (function () {
+    "use strict";
+    var BUY_URL = "https://titaniumstudio3.gumroad.com/l/ffastv"; /* replace with the Gumroad product link */
+    var CODE_HASH = "9a6ce9b7f4f324d3fb85e6976f53ab6a408e9e7ecb9a06596873e52c4b30f94c";
+    var FREE_KEY = "enforcement-mode-free-search-v1";
+    var UNLOCK_KEY = "enforcement-mode-unlocked-v1";
+    var $ = function (id) { return document.getElementById(id); };
+    if (!$("lookup") || !$("unlock-box")) return;
+    var hasBuy = /^https:\/\//.test(BUY_URL);
+    function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+    function norm(s) { return (s || "").replace(/["“”]/g, "").replace(/\s+/g, " ").trim().toLowerCase(); }
+    function current() { return ["look-phrase", "look-title", "look-creator", "look-img"].map(function (id) { return norm($(id).value); }).join("|"); }
+    function unlocked() { return get(UNLOCK_KEY) === "yes"; }
+    function allowed() { if (unlocked()) return true; var f = get(FREE_KEY); return !f || f === current(); }
+
+    function render() {
+      var plan = $("look-plan"), box = $("unlock-box");
+      var free = get(FREE_KEY);
+      if (unlocked()) { plan.className = "status ok"; plan.textContent = "Unlimited searches unlocked in this browser."; box.hidden = true; $("lookup").classList.remove("locked"); return; }
+      if (!free) { plan.className = "status ok"; plan.textContent = "Your first search is free. Every button below works for that one line or title."; box.hidden = true; $("lookup").classList.remove("locked"); return; }
+      if (free === current()) { plan.className = "status ok"; plan.textContent = "You're on your free search. Every button works for this line or title. A new one needs the $10 unlock."; box.hidden = false; $("lookup").classList.remove("locked"); return; }
+      plan.className = "status warning"; plan.textContent = "Your free search is used. Unlock to search a new line, title, or picture.";
+      box.hidden = false; $("lookup").classList.add("locked");
+    }
+
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("#lookup a.look-btn");
+      if (!a || a.getAttribute("aria-disabled") === "true") return;
+      if (!allowed()) { e.preventDefault(); e.stopPropagation(); render(); $("unlock-box").scrollIntoView({ block: "nearest" }); return; }
+      if (!unlocked() && !get(FREE_KEY)) { put(FREE_KEY, current()); setTimeout(render, 0); }
+    }, true);
+
+    ["look-phrase", "look-title", "look-creator", "look-img"].forEach(function (id) { $(id).addEventListener("input", render); });
+    $("look-fill").addEventListener("click", function () { setTimeout(render, 0); });
+
+    var buy = $("unlock-buy");
+    if (hasBuy) { buy.href = BUY_URL; } else { buy.removeAttribute("href"); buy.setAttribute("aria-disabled", "true"); buy.textContent = "Unlock coming soon"; }
+
+    function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+    $("unlock-go").addEventListener("click", function () {
+      var err = $("unlock-error");
+      var code = ($("unlock-code").value || "").replace(/\s+/g, "").toUpperCase();
+      if (!code) { err.textContent = "Type the unlock code from your Gumroad receipt."; return; }
+      if (!(window.crypto && crypto.subtle)) { err.textContent = "This browser can't check codes. Try Chrome or Safari."; return; }
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function (d) {
+        if (hex(d) === CODE_HASH) { put(UNLOCK_KEY, "yes"); err.textContent = ""; $("unlock-code").value = ""; render(); }
+        else { err.textContent = "That code doesn't match. Check it on your Gumroad receipt and try again."; }
+      });
+    });
+    render();
   })();
   </script>
   <script src="../js/pwa.js"></script>

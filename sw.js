@@ -71,7 +71,7 @@ self.addEventListener("fetch", (event) => {
 
   if (isHTML(request)) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-cache" })
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
