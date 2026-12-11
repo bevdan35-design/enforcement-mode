@@ -1,0 +1,6824 @@
+{
+  "title": "TITANIUM V9.1 PDF Field Map (JSON)",
+  "version": "V9.1-T2",
+  "pdfFile": "titanium-v9.1-copyright-evidence-review.pdf",
+  "toolMode": "protect",
+  "toolModeLabel": "Protect your work",
+  "notes": [
+    "Tool-mapped PDF fields use the app's exact record keys, so pdfField equals toolKey for all 24 fields.",
+    "Evidence card N becomes app entry N only when both its reference and its support text are filled; the app drops entries missing either.",
+    "Result label options match the app exactly: Unverified, Estimate, Verified.",
+    "The PDF acknowledgment (pdf:H:ack) is never carried into the app record; reviewAcknowledged stays false and the reviewer must re-check it in the app.",
+    "Fields beginning with pdf: exist only in the PDF and have no place in the app record."
+  ],
+  "disclaimer": "General information to help review and manage content rights. Not legal advice or definitive legal conclusions. Results are based on available information, industry practices, and the reviewer's input. For legal advice, consult a qualified attorney.",
+  "toolRecordTemplate": {
+    "mode": "protect",
+    "stage": 0,
+    "pos": {
+      "review": 0,
+      "protect": 0
+    },
+    "values": {
+      "protect:0:0": "",
+      "protect:0:1": "",
+      "protect:0:2": "",
+      "protect:0:3": "",
+      "protect:1:0": "",
+      "protect:1:1": "",
+      "protect:1:2": "",
+      "protect:1:3": "",
+      "protect:2:0": "",
+      "protect:2:1": "",
+      "protect:2:2": "",
+      "protect:2:3": "",
+      "protect:3:0": "",
+      "protect:3:1": "",
+      "protect:3:2": "",
+      "protect:3:3": "",
+      "protect:4:0": "",
+      "protect:4:1": "",
+      "protect:4:2": "",
+      "protect:4:3": "",
+      "protect:5:0": "",
+      "protect:5:1": "",
+      "protect:5:2": "",
+      "protect:5:3": ""
+    },
+    "gates": {
+      "0": false,
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "7": false,
+      "8": false,
+      "9": false
+    },
+    "entries": [],
+    "log": [],
+    "reviewAcknowledged": false,
+    "disclaimer": "General information to help review and manage content rights. Not legal advice or definitive legal conclusions. Results are based on available information, industry practices, and the reviewer's input. For legal advice, consult a qualified attorney.",
+    "exportedAt": null
+  },
+  "toolFields": [
+    {
+      "toolKey": "protect:0:0",
+      "toolStage": "Stage 1: Register",
+      "toolLabel": "Work title",
+      "pdfField": "protect:0:0",
+      "pdfSection": "Part A · Intake and ownership",
+      "pdfPage": 3,
+      "match": "direct",
+      "statusField": "pdf:status:protect:0:0",
+      "evidenceRefField": "pdf:ref:protect:0:0"
+    },
+    {
+      "toolKey": "protect:0:1",
+      "toolStage": "Stage 1: Register",
+      "toolLabel": "Date (created or first logged)",
+      "pdfField": "protect:0:1",
+      "pdfSection": "Part A · Intake and ownership",
+      "pdfPage": 3,
+      "match": "direct",
+      "statusField": "pdf:status:protect:0:1",
+      "evidenceRefField": "pdf:ref:protect:0:1"
+    },
+    {
+      "toolKey": "protect:0:2",
+      "toolStage": "Stage 1: Register",
+      "toolLabel": "Version",
+      "pdfField": "protect:0:2",
+      "pdfSection": "Part A · Intake and ownership",
+      "pdfPage": 4,
+      "match": "direct",
+      "statusField": "pdf:status:protect:0:2",
+      "evidenceRefField": "pdf:ref:protect:0:2"
+    },
+    {
+      "toolKey": "protect:0:3",
+      "toolStage": "Stage 1: Register",
+      "toolLabel": "Claimed creator or rights holder",
+      "pdfField": "protect:0:3",
+      "pdfSection": "Part A · Intake and ownership",
+      "pdfPage": 3,
+      "match": "direct",
+      "statusField": "pdf:status:protect:0:3",
+      "evidenceRefField": "pdf:ref:protect:0:3"
+    },
+    {
+      "toolKey": "protect:1:0",
+      "toolStage": "Stage 2: Document",
+      "toolLabel": "Drafts and files (names and locations)",
+      "pdfField": "protect:1:0",
+      "pdfSection": "Part A · Intake and ownership",
+      "pdfPage": 3,
+      "match": "direct",
+      "statusField": "pdf:status:protect:1:0",
+      "evidenceRefField": "pdf:ref:protect:1:0"
+    },
+    {
+      "toolKey": "protect:1:1",
+      "toolStage": "Stage 2: Document",
+      "toolLabel": "Metadata captured (dates, software, file details)",
+      "pdfField": "protect:1:1",
+      "pdfSection": "Part A · Intake and ownership",
+      "pdfPage": 3,
+      "match": "direct",
+      "statusField": "pdf:status:protect:1:1",
+      "evidenceRefField": "pdf:ref:protect:1:1"
+    },
+    {
+      "toolKey": "protect:1:2",
+      "toolStage": "Stage 2: Document",
+      "toolLabel": "Collaborators or third-party material",
+      "pdfField": "protect:1:2",
+      "pdfSection": "Part A · Intake and ownership",
+      "pdfPage": 3,
+      "match": "direct",
+      "statusField": "pdf:status:protect:1:2",
+      "evidenceRefField": "pdf:ref:protect:1:2"
+    },
+    {
+      "toolKey": "protect:1:3",
+      "toolStage": "Stage 2: Document",
+      "toolLabel": "Known permissions or licenses",
+      "pdfField": "protect:1:3",
+      "pdfSection": "Part A · Intake and ownership",
+      "pdfPage": 4,
+      "match": "direct",
+      "statusField": "pdf:status:protect:1:3",
+      "evidenceRefField": "pdf:ref:protect:1:3"
+    },
+    {
+      "toolKey": "protect:2:0",
+      "toolStage": "Stage 3: Protect",
+      "toolLabel": "Draft copyright notice",
+      "pdfField": "protect:2:0",
+      "pdfSection": "Part E · Response options and drafts",
+      "pdfPage": 16,
+      "match": "direct",
+      "statusField": "pdf:status:protect:2:0",
+      "evidenceRefField": "pdf:ref:protect:2:0"
+    },
+    {
+      "toolKey": "protect:2:1",
+      "toolStage": "Stage 3: Protect",
+      "toolLabel": "Draft rights statement",
+      "pdfField": "protect:2:1",
+      "pdfSection": "Part E · Response options and drafts",
+      "pdfPage": 16,
+      "match": "direct",
+      "statusField": "pdf:status:protect:2:1",
+      "evidenceRefField": "pdf:ref:protect:2:1"
+    },
+    {
+      "toolKey": "protect:2:2",
+      "toolStage": "Stage 3: Protect",
+      "toolLabel": "Where the notice will appear",
+      "pdfField": "protect:2:2",
+      "pdfSection": "Part E · Response options and drafts",
+      "pdfPage": 16,
+      "match": "direct",
+      "statusField": "pdf:status:protect:2:2",
+      "evidenceRefField": "pdf:ref:protect:2:2"
+    },
+    {
+      "toolKey": "protect:2:3",
+      "toolStage": "Stage 3: Protect",
+      "toolLabel": "Questions for qualified counsel",
+      "pdfField": "protect:2:3",
+      "pdfSection": "Part D · Unanswered legal questions",
+      "pdfPage": 15,
+      "match": "direct",
+      "statusField": "pdf:status:protect:2:3",
+      "evidenceRefField": "pdf:ref:protect:2:3"
+    },
+    {
+      "toolKey": "protect:3:0",
+      "toolStage": "Stage 4: Monitor",
+      "toolLabel": "Where the work is used or published",
+      "pdfField": "protect:3:0",
+      "pdfSection": "Part A · Intake and ownership",
+      "pdfPage": 4,
+      "match": "direct",
+      "statusField": "pdf:status:protect:3:0",
+      "evidenceRefField": "pdf:ref:protect:3:0"
+    },
+    {
+      "toolKey": "protect:3:1",
+      "toolStage": "Stage 4: Monitor",
+      "toolLabel": "Potential misuse observed (describe with source)",
+      "pdfField": "protect:3:1",
+      "pdfSection": "Part B · Infringement factors · Suspected use B-01",
+      "pdfPage": 5,
+      "match": "direct",
+      "statusField": "pdf:status:protect:3:1",
+      "evidenceRefField": "pdf:ref:protect:3:1"
+    },
+    {
+      "toolKey": "protect:3:2",
+      "toolStage": "Stage 4: Monitor",
+      "toolLabel": "Date found and evidence reference",
+      "pdfField": "protect:3:2",
+      "pdfSection": "Part B · Infringement factors · Suspected use B-01",
+      "pdfPage": 5,
+      "match": "direct",
+      "statusField": "pdf:status:protect:3:2",
+      "evidenceRefField": "pdf:ref:protect:3:2"
+    },
+    {
+      "toolKey": "protect:3:3",
+      "toolStage": "Stage 4: Monitor",
+      "toolLabel": "Follow-up needed",
+      "pdfField": "protect:3:3",
+      "pdfSection": "Part F · Next steps and formal review package",
+      "pdfPage": 17,
+      "match": "direct",
+      "statusField": "pdf:status:protect:3:3",
+      "evidenceRefField": "pdf:ref:protect:3:3"
+    },
+    {
+      "toolKey": "protect:4:0",
+      "toolStage": "Stage 5: Enforce",
+      "toolLabel": "Notice or takedown draft (from template)",
+      "pdfField": "protect:4:0",
+      "pdfSection": "Part E · Response options and drafts",
+      "pdfPage": 16,
+      "match": "direct",
+      "statusField": "pdf:status:protect:4:0",
+      "evidenceRefField": "pdf:ref:protect:4:0"
+    },
+    {
+      "toolKey": "protect:4:1",
+      "toolStage": "Stage 5: Enforce",
+      "toolLabel": "Recipient or platform",
+      "pdfField": "protect:4:1",
+      "pdfSection": "Part E · Response options and drafts",
+      "pdfPage": 16,
+      "match": "direct",
+      "statusField": "pdf:status:protect:4:1",
+      "evidenceRefField": "pdf:ref:protect:4:1"
+    },
+    {
+      "toolKey": "protect:4:2",
+      "toolStage": "Stage 5: Enforce",
+      "toolLabel": "Evidence to attach",
+      "pdfField": "protect:4:2",
+      "pdfSection": "Part E · Response options and drafts",
+      "pdfPage": 16,
+      "match": "direct",
+      "statusField": "pdf:status:protect:4:2",
+      "evidenceRefField": "pdf:ref:protect:4:2"
+    },
+    {
+      "toolKey": "protect:4:3",
+      "toolStage": "Stage 5: Enforce",
+      "toolLabel": "Release decision (human only)",
+      "pdfField": "protect:4:3",
+      "pdfSection": "Part E · Response options and drafts",
+      "pdfPage": 16,
+      "match": "direct",
+      "statusField": "pdf:status:protect:4:3",
+      "evidenceRefField": "pdf:ref:protect:4:3"
+    },
+    {
+      "toolKey": "protect:5:0",
+      "toolStage": "Stage 6: Maintain",
+      "toolLabel": "Version archived",
+      "pdfField": "protect:5:0",
+      "pdfSection": "Part C · Digital evidence catalog",
+      "pdfPage": 14,
+      "match": "direct",
+      "statusField": "pdf:status:protect:5:0",
+      "evidenceRefField": "pdf:ref:protect:5:0"
+    },
+    {
+      "toolKey": "protect:5:1",
+      "toolStage": "Stage 6: Maintain",
+      "toolLabel": "Archive location",
+      "pdfField": "protect:5:1",
+      "pdfSection": "Part C · Digital evidence catalog",
+      "pdfPage": 14,
+      "match": "direct",
+      "statusField": "pdf:status:protect:5:1",
+      "evidenceRefField": "pdf:ref:protect:5:1"
+    },
+    {
+      "toolKey": "protect:5:2",
+      "toolStage": "Stage 6: Maintain",
+      "toolLabel": "Next review or update date",
+      "pdfField": "protect:5:2",
+      "pdfSection": "Part F · Next steps and formal review package",
+      "pdfPage": 17,
+      "match": "direct",
+      "statusField": "pdf:status:protect:5:2",
+      "evidenceRefField": "pdf:ref:protect:5:2"
+    },
+    {
+      "toolKey": "protect:5:3",
+      "toolStage": "Stage 6: Maintain",
+      "toolLabel": "Responsible person",
+      "pdfField": "protect:5:3",
+      "pdfSection": "Part F · Next steps and formal review package",
+      "pdfPage": 17,
+      "match": "direct",
+      "statusField": "pdf:status:protect:5:3",
+      "evidenceRefField": "pdf:ref:protect:5:3"
+    }
+  ],
+  "gates": [
+    {
+      "toolGateIndex": 0,
+      "toolGate": "Truth: factual accuracy, source and claim verification",
+      "pdfField": "gate:0",
+      "pdfPage": 18,
+      "notesField": "pdf:G:0:notes",
+      "match": "direct"
+    },
+    {
+      "toolGateIndex": 1,
+      "toolGate": "Function: works as designed and as intended",
+      "pdfField": "gate:1",
+      "pdfPage": 18,
+      "notesField": "pdf:G:1:notes",
+      "match": "direct"
+    },
+    {
+      "toolGateIndex": 2,
+      "toolGate": "Resilience: stable and repeatable; withstands misuse, change, or error",
+      "pdfField": "gate:2",
+      "pdfPage": 18,
+      "notesField": "pdf:G:2:notes",
+      "match": "direct"
+    },
+    {
+      "toolGateIndex": 3,
+      "toolGate": "Experience: clear, engaging, useful, and age-appropriate",
+      "pdfField": "gate:3",
+      "pdfPage": 18,
+      "notesField": "pdf:G:3:notes",
+      "match": "direct"
+    },
+    {
+      "toolGateIndex": 4,
+      "toolGate": "Design: clear, usable, accessible, and on-brand",
+      "pdfField": "gate:4",
+      "pdfPage": 18,
+      "notesField": "pdf:G:4:notes",
+      "match": "direct"
+    },
+    {
+      "toolGateIndex": 5,
+      "toolGate": "Legal/Rights: copyright, trademark, and permission risk review",
+      "pdfField": "gate:5",
+      "pdfPage": 18,
+      "notesField": "pdf:G:5:notes",
+      "match": "direct"
+    },
+    {
+      "toolGateIndex": 6,
+      "toolGate": "Evidence: source documentation and validation",
+      "pdfField": "gate:6",
+      "pdfPage": 18,
+      "notesField": "pdf:G:6:notes",
+      "match": "direct"
+    },
+    {
+      "toolGateIndex": 7,
+      "toolGate": "Business Value: practical, useful, and scalable",
+      "pdfField": "gate:7",
+      "pdfPage": 18,
+      "notesField": "pdf:G:7:notes",
+      "match": "direct"
+    },
+    {
+      "toolGateIndex": 8,
+      "toolGate": "Future Value: long-term impact and scalability",
+      "pdfField": "gate:8",
+      "pdfPage": 18,
+      "notesField": "pdf:G:8:notes",
+      "match": "direct"
+    },
+    {
+      "toolGateIndex": 9,
+      "toolGate": "Asset Preservation: version control and asset register",
+      "pdfField": "gate:9",
+      "pdfPage": 18,
+      "notesField": "pdf:G:9:notes",
+      "match": "direct"
+    }
+  ],
+  "evidenceEntries": [
+    {
+      "entryIndex": 1,
+      "toolEntry": {
+        "ref": "entry:1:ref",
+        "support": "entry:1:support",
+        "confidence": "entry:1:confidence"
+      },
+      "pdfOnly": [
+        "pdf:C:1:status",
+        "pdf:C:1:type",
+        "pdf:C:1:captured",
+        "pdf:C:1:by",
+        "pdf:C:1:method",
+        "pdf:C:1:location",
+        "pdf:C:1:sha256",
+        "pdf:C:1:not_proven"
+      ],
+      "pdfPage": 11
+    },
+    {
+      "entryIndex": 2,
+      "toolEntry": {
+        "ref": "entry:2:ref",
+        "support": "entry:2:support",
+        "confidence": "entry:2:confidence"
+      },
+      "pdfOnly": [
+        "pdf:C:2:status",
+        "pdf:C:2:type",
+        "pdf:C:2:captured",
+        "pdf:C:2:by",
+        "pdf:C:2:method",
+        "pdf:C:2:location",
+        "pdf:C:2:sha256",
+        "pdf:C:2:not_proven"
+      ],
+      "pdfPage": 11
+    },
+    {
+      "entryIndex": 3,
+      "toolEntry": {
+        "ref": "entry:3:ref",
+        "support": "entry:3:support",
+        "confidence": "entry:3:confidence"
+      },
+      "pdfOnly": [
+        "pdf:C:3:status",
+        "pdf:C:3:type",
+        "pdf:C:3:captured",
+        "pdf:C:3:by",
+        "pdf:C:3:method",
+        "pdf:C:3:location",
+        "pdf:C:3:sha256",
+        "pdf:C:3:not_proven"
+      ],
+      "pdfPage": 12
+    },
+    {
+      "entryIndex": 4,
+      "toolEntry": {
+        "ref": "entry:4:ref",
+        "support": "entry:4:support",
+        "confidence": "entry:4:confidence"
+      },
+      "pdfOnly": [
+        "pdf:C:4:status",
+        "pdf:C:4:type",
+        "pdf:C:4:captured",
+        "pdf:C:4:by",
+        "pdf:C:4:method",
+        "pdf:C:4:location",
+        "pdf:C:4:sha256",
+        "pdf:C:4:not_proven"
+      ],
+      "pdfPage": 12
+    },
+    {
+      "entryIndex": 5,
+      "toolEntry": {
+        "ref": "entry:5:ref",
+        "support": "entry:5:support",
+        "confidence": "entry:5:confidence"
+      },
+      "pdfOnly": [
+        "pdf:C:5:status",
+        "pdf:C:5:type",
+        "pdf:C:5:captured",
+        "pdf:C:5:by",
+        "pdf:C:5:method",
+        "pdf:C:5:location",
+        "pdf:C:5:sha256",
+        "pdf:C:5:not_proven"
+      ],
+      "pdfPage": 12
+    },
+    {
+      "entryIndex": 6,
+      "toolEntry": {
+        "ref": "entry:6:ref",
+        "support": "entry:6:support",
+        "confidence": "entry:6:confidence"
+      },
+      "pdfOnly": [
+        "pdf:C:6:status",
+        "pdf:C:6:type",
+        "pdf:C:6:captured",
+        "pdf:C:6:by",
+        "pdf:C:6:method",
+        "pdf:C:6:location",
+        "pdf:C:6:sha256",
+        "pdf:C:6:not_proven"
+      ],
+      "pdfPage": 12
+    },
+    {
+      "entryIndex": 7,
+      "toolEntry": {
+        "ref": "entry:7:ref",
+        "support": "entry:7:support",
+        "confidence": "entry:7:confidence"
+      },
+      "pdfOnly": [
+        "pdf:C:7:status",
+        "pdf:C:7:type",
+        "pdf:C:7:captured",
+        "pdf:C:7:by",
+        "pdf:C:7:method",
+        "pdf:C:7:location",
+        "pdf:C:7:sha256",
+        "pdf:C:7:not_proven"
+      ],
+      "pdfPage": 13
+    },
+    {
+      "entryIndex": 8,
+      "toolEntry": {
+        "ref": "entry:8:ref",
+        "support": "entry:8:support",
+        "confidence": "entry:8:confidence"
+      },
+      "pdfOnly": [
+        "pdf:C:8:status",
+        "pdf:C:8:type",
+        "pdf:C:8:captured",
+        "pdf:C:8:by",
+        "pdf:C:8:method",
+        "pdf:C:8:location",
+        "pdf:C:8:sha256",
+        "pdf:C:8:not_proven"
+      ],
+      "pdfPage": 13
+    },
+    {
+      "entryIndex": 9,
+      "toolEntry": {
+        "ref": "entry:9:ref",
+        "support": "entry:9:support",
+        "confidence": "entry:9:confidence"
+      },
+      "pdfOnly": [
+        "pdf:C:9:status",
+        "pdf:C:9:type",
+        "pdf:C:9:captured",
+        "pdf:C:9:by",
+        "pdf:C:9:method",
+        "pdf:C:9:location",
+        "pdf:C:9:sha256",
+        "pdf:C:9:not_proven"
+      ],
+      "pdfPage": 13
+    },
+    {
+      "entryIndex": 10,
+      "toolEntry": {
+        "ref": "entry:10:ref",
+        "support": "entry:10:support",
+        "confidence": "entry:10:confidence"
+      },
+      "pdfOnly": [
+        "pdf:C:10:status",
+        "pdf:C:10:type",
+        "pdf:C:10:captured",
+        "pdf:C:10:by",
+        "pdf:C:10:method",
+        "pdf:C:10:location",
+        "pdf:C:10:sha256",
+        "pdf:C:10:not_proven"
+      ],
+      "pdfPage": 13
+    }
+  ],
+  "options": {
+    "toolConfidence": [
+      "Unverified",
+      "Estimate",
+      "Verified"
+    ],
+    "statusLabels": [
+      "Select",
+      "Documented",
+      "Reported",
+      "Uncertain",
+      "Assumed",
+      "N/A"
+    ]
+  },
+  "counts": {
+    "pdfFields": 727,
+    "toolMappedFields": 64,
+    "pdfOnlyFields": 663,
+    "pages": 19
+  },
+  "pdfFieldList": [
+    {
+      "name": "pdf:cover:review_id",
+      "type": "text",
+      "label": "Review ID",
+      "page": 1,
+      "section": "Cover"
+    },
+    {
+      "name": "pdf:cover:work",
+      "type": "text",
+      "label": "Work under review",
+      "page": 1,
+      "section": "Cover"
+    },
+    {
+      "name": "pdf:cover:reviewer",
+      "type": "text",
+      "label": "Reviewer name",
+      "page": 1,
+      "section": "Cover"
+    },
+    {
+      "name": "pdf:cover:opened",
+      "type": "text",
+      "label": "Review opened (date)",
+      "page": 1,
+      "section": "Cover"
+    },
+    {
+      "name": "pdf:cover:updated",
+      "type": "text",
+      "label": "Last updated (date)",
+      "page": 1,
+      "section": "Cover"
+    },
+    {
+      "name": "pdf:cover:jurisdiction",
+      "type": "text",
+      "label": "Jurisdiction assumed",
+      "page": 1,
+      "section": "Cover"
+    },
+    {
+      "name": "protect:0:0",
+      "type": "text",
+      "label": "Work title",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "toolKey": "protect:0:0"
+    },
+    {
+      "name": "pdf:status:protect:0:0",
+      "type": "dropdown",
+      "label": "Status label — Work title",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:0:0",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Work title",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A1:work_type",
+      "type": "text",
+      "label": "Work type",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A1:work_type:status",
+      "type": "dropdown",
+      "label": "Status label — Work type",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A1:work_type:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Work type",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "protect:0:3",
+      "type": "text",
+      "label": "Claimed creator or rights holder",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "toolKey": "protect:0:3"
+    },
+    {
+      "name": "pdf:status:protect:0:3",
+      "type": "dropdown",
+      "label": "Status label — Claimed creator or rights holder",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:0:3",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Claimed creator or rights holder",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A1:intended_use",
+      "type": "text",
+      "label": "Intended use",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A1:intended_use:status",
+      "type": "dropdown",
+      "label": "Status label — Intended use",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A1:intended_use:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Intended use",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A1:context",
+      "type": "text",
+      "label": "Context",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A1:context:status",
+      "type": "dropdown",
+      "label": "Status label — Context",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A1:context:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Context",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A2:authors",
+      "type": "text",
+      "label": "Author(s) — full legal names",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A2:authors:status",
+      "type": "dropdown",
+      "label": "Status label — Author(s) — full legal names",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A2:authors:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Author(s) — full legal names",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "protect:0:1",
+      "type": "text",
+      "label": "Date (created or first logged)",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "toolKey": "protect:0:1"
+    },
+    {
+      "name": "pdf:status:protect:0:1",
+      "type": "dropdown",
+      "label": "Status label — Date (created or first logged)",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:0:1",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Date (created or first logged)",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "protect:1:0",
+      "type": "text",
+      "label": "Drafts and files (names and locations)",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "toolKey": "protect:1:0"
+    },
+    {
+      "name": "pdf:status:protect:1:0",
+      "type": "dropdown",
+      "label": "Status label — Drafts and files (names and locations)",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:1:0",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Drafts and files (names and locations)",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "protect:1:1",
+      "type": "text",
+      "label": "Metadata captured (dates, software, file details)",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "toolKey": "protect:1:1"
+    },
+    {
+      "name": "pdf:status:protect:1:1",
+      "type": "dropdown",
+      "label": "Status label — Metadata captured (dates, software, file details)",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:1:1",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Metadata captured (dates, software, file details)",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A2:wmfh",
+      "type": "text",
+      "label": "Work made for hire?",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A2:wmfh:status",
+      "type": "dropdown",
+      "label": "Status label — Work made for hire?",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A2:wmfh:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Work made for hire?",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "protect:1:2",
+      "type": "text",
+      "label": "Collaborators or third-party material",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "toolKey": "protect:1:2"
+    },
+    {
+      "name": "pdf:status:protect:1:2",
+      "type": "dropdown",
+      "label": "Status label — Collaborators or third-party material",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:1:2",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Collaborators or third-party material",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A2:ai",
+      "type": "text",
+      "label": "AI-assisted content",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A2:ai:status",
+      "type": "dropdown",
+      "label": "Status label — AI-assisted content",
+      "page": 3,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A2:ai:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — AI-assisted content",
+      "page": 3,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A3:published",
+      "type": "text",
+      "label": "Published?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A3:published:status",
+      "type": "dropdown",
+      "label": "Status label — Published?",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A3:published:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Published?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A3:pub_date",
+      "type": "text",
+      "label": "Date of first publication",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A3:pub_date:status",
+      "type": "dropdown",
+      "label": "Status label — Date of first publication",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A3:pub_date:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Date of first publication",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A3:pub_country",
+      "type": "text",
+      "label": "Country of first publication",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A3:pub_country:status",
+      "type": "dropdown",
+      "label": "Status label — Country of first publication",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A3:pub_country:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Country of first publication",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "protect:3:0",
+      "type": "text",
+      "label": "Where the work is used or published",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "toolKey": "protect:3:0"
+    },
+    {
+      "name": "pdf:status:protect:3:0",
+      "type": "dropdown",
+      "label": "Status label — Where the work is used or published",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:3:0",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Where the work is used or published",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "protect:0:2",
+      "type": "text",
+      "label": "Version",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "toolKey": "protect:0:2"
+    },
+    {
+      "name": "pdf:status:protect:0:2",
+      "type": "dropdown",
+      "label": "Status label — Version",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:0:2",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Version",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:registered",
+      "type": "text",
+      "label": "Registered with the U.S. Copyright Office?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:registered:status",
+      "type": "dropdown",
+      "label": "Status label — Registered with the U.S. Copyright Office?",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A4:registered:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Registered with the U.S. Copyright Office?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:reg_no",
+      "type": "text",
+      "label": "Registration number",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:reg_no:status",
+      "type": "dropdown",
+      "label": "Status label — Registration number",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A4:reg_no:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Registration number",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:reg_date",
+      "type": "text",
+      "label": "Effective date of registration",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:reg_date:status",
+      "type": "dropdown",
+      "label": "Status label — Effective date of registration",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A4:reg_date:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Effective date of registration",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:case_no",
+      "type": "text",
+      "label": "Application case number (if pending)",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:case_no:status",
+      "type": "dropdown",
+      "label": "Status label — Application case number (if pending)",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A4:case_no:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Application case number (if pending)",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:prereg",
+      "type": "text",
+      "label": "Preregistration?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:prereg:status",
+      "type": "dropdown",
+      "label": "Status label — Preregistration?",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A4:prereg:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Preregistration?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:within3",
+      "type": "text",
+      "label": "Registered within 3 months of first publication?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A4:within3:status",
+      "type": "dropdown",
+      "label": "Status label — Registered within 3 months of first publication?",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A4:within3:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Registered within 3 months of first publication?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r1:c2",
+      "type": "text",
+      "label": "pdf:A5 row 1 — Date",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r1:c3",
+      "type": "text",
+      "label": "pdf:A5 row 1 — From",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r1:c4",
+      "type": "text",
+      "label": "pdf:A5 row 1 — To",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r1:c5",
+      "type": "text",
+      "label": "pdf:A5 row 1 — Rights covered",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r1:c6",
+      "type": "checkbox",
+      "label": "pdf:A5 row 1 — Exclusive?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r1:c7",
+      "type": "checkbox",
+      "label": "pdf:A5 row 1 — Written & signed?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r1:c8",
+      "type": "dropdown",
+      "label": "pdf:A5 row 1 — Status",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A5:r1:c9",
+      "type": "text",
+      "label": "pdf:A5 row 1 — Evidence ref",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r2:c2",
+      "type": "text",
+      "label": "pdf:A5 row 2 — Date",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r2:c3",
+      "type": "text",
+      "label": "pdf:A5 row 2 — From",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r2:c4",
+      "type": "text",
+      "label": "pdf:A5 row 2 — To",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r2:c5",
+      "type": "text",
+      "label": "pdf:A5 row 2 — Rights covered",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r2:c6",
+      "type": "checkbox",
+      "label": "pdf:A5 row 2 — Exclusive?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r2:c7",
+      "type": "checkbox",
+      "label": "pdf:A5 row 2 — Written & signed?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r2:c8",
+      "type": "dropdown",
+      "label": "pdf:A5 row 2 — Status",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A5:r2:c9",
+      "type": "text",
+      "label": "pdf:A5 row 2 — Evidence ref",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r3:c2",
+      "type": "text",
+      "label": "pdf:A5 row 3 — Date",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r3:c3",
+      "type": "text",
+      "label": "pdf:A5 row 3 — From",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r3:c4",
+      "type": "text",
+      "label": "pdf:A5 row 3 — To",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r3:c5",
+      "type": "text",
+      "label": "pdf:A5 row 3 — Rights covered",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r3:c6",
+      "type": "checkbox",
+      "label": "pdf:A5 row 3 — Exclusive?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r3:c7",
+      "type": "checkbox",
+      "label": "pdf:A5 row 3 — Written & signed?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r3:c8",
+      "type": "dropdown",
+      "label": "pdf:A5 row 3 — Status",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A5:r3:c9",
+      "type": "text",
+      "label": "pdf:A5 row 3 — Evidence ref",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r4:c2",
+      "type": "text",
+      "label": "pdf:A5 row 4 — Date",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r4:c3",
+      "type": "text",
+      "label": "pdf:A5 row 4 — From",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r4:c4",
+      "type": "text",
+      "label": "pdf:A5 row 4 — To",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r4:c5",
+      "type": "text",
+      "label": "pdf:A5 row 4 — Rights covered",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r4:c6",
+      "type": "checkbox",
+      "label": "pdf:A5 row 4 — Exclusive?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r4:c7",
+      "type": "checkbox",
+      "label": "pdf:A5 row 4 — Written & signed?",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A5:r4:c8",
+      "type": "dropdown",
+      "label": "pdf:A5 row 4 — Status",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A5:r4:c9",
+      "type": "text",
+      "label": "pdf:A5 row 4 — Evidence ref",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "protect:1:3",
+      "type": "text",
+      "label": "Known permissions or licenses",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "toolKey": "protect:1:3"
+    },
+    {
+      "name": "pdf:status:protect:1:3",
+      "type": "dropdown",
+      "label": "Status label — Known permissions or licenses",
+      "page": 4,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:1:3",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Known permissions or licenses",
+      "page": 4,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A6:preparer",
+      "type": "text",
+      "label": "Who is preparing this review?",
+      "page": 5,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A6:preparer:status",
+      "type": "dropdown",
+      "label": "Status label — Who is preparing this review?",
+      "page": 5,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A6:preparer:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Who is preparing this review?",
+      "page": 5,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A6:role",
+      "type": "text",
+      "label": "Owner, exclusive licensee, or authorized agent?",
+      "page": 5,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A6:role:status",
+      "type": "dropdown",
+      "label": "Status label — Owner, exclusive licensee, or authorized agent?",
+      "page": 5,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A6:role:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Owner, exclusive licensee, or authorized agent?",
+      "page": 5,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A6:agent_auth",
+      "type": "text",
+      "label": "If agent: written authorization on file?",
+      "page": 5,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A6:agent_auth:status",
+      "type": "dropdown",
+      "label": "Status label — If agent: written authorization on file?",
+      "page": 5,
+      "section": "Part A · Intake and ownership",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:A6:agent_auth:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — If agent: written authorization on file?",
+      "page": 5,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:A6:hold_authority",
+      "type": "checkbox",
+      "label": "HOLD — AUTHORITY UNCONFIRMED. Authority to act is not Documented. Resolve before Part E.",
+      "page": 5,
+      "section": "Part A · Intake and ownership"
+    },
+    {
+      "name": "pdf:B1:location",
+      "type": "text",
+      "label": "Location",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:location:status",
+      "type": "dropdown",
+      "label": "Status label — Location",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:location:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Location",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:account",
+      "type": "text",
+      "label": "Account / seller / publisher",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:account:status",
+      "type": "dropdown",
+      "label": "Status label — Account / seller / publisher",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:account:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Account / seller / publisher",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:platform",
+      "type": "text",
+      "label": "Platform or host",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:platform:status",
+      "type": "dropdown",
+      "label": "Status label — Platform or host",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:platform:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Platform or host",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "protect:3:1",
+      "type": "text",
+      "label": "Potential misuse observed (describe with source)",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "toolKey": "protect:3:1"
+    },
+    {
+      "name": "pdf:status:protect:3:1",
+      "type": "dropdown",
+      "label": "Status label — Potential misuse observed (describe with source)",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:3:1",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Potential misuse observed (describe with source)",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "protect:3:2",
+      "type": "text",
+      "label": "Date found and evidence reference",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "toolKey": "protect:3:2"
+    },
+    {
+      "name": "pdf:status:protect:3:2",
+      "type": "dropdown",
+      "label": "Status label — Date found and evidence reference",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:3:2",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Date found and evidence reference",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:start",
+      "type": "text",
+      "label": "Earliest known date the use began",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:start:status",
+      "type": "dropdown",
+      "label": "Status label — Earliest known date the use began",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:start:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Earliest known date the use began",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:live",
+      "type": "text",
+      "label": "Still live as of (date checked)",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:live:status",
+      "type": "dropdown",
+      "label": "Status label — Still live as of (date checked)",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:live:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Still live as of (date checked)",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:monetized",
+      "type": "text",
+      "label": "Monetized?",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:monetized:status",
+      "type": "dropdown",
+      "label": "Status label — Monetized?",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:monetized:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Monetized?",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:right_reproduction",
+      "type": "checkbox",
+      "label": "Reproduction (copies)",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:right_derivative",
+      "type": "checkbox",
+      "label": "Derivative work (adaptation, translation, remix)",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:right_distribution",
+      "type": "checkbox",
+      "label": "Distribution (sale, download, sharing)",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:right_performance",
+      "type": "checkbox",
+      "label": "Public performance",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:right_display",
+      "type": "checkbox",
+      "label": "Public display",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:right_digital_audio",
+      "type": "checkbox",
+      "label": "Digital audio transmission (sound recordings only)",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:what",
+      "type": "text",
+      "label": "What was copied",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:what:status",
+      "type": "dropdown",
+      "label": "Status label — What was copied",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:what:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — What was copied",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:how_much",
+      "type": "text",
+      "label": "How much",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:how_much:status",
+      "type": "dropdown",
+      "label": "Status label — How much",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:how_much:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — How much",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:literal",
+      "type": "text",
+      "label": "Literal or close paraphrase?",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:literal:status",
+      "type": "dropdown",
+      "label": "Status label — Literal or close paraphrase?",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:literal:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Literal or close paraphrase?",
+      "page": 5,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:protectable",
+      "type": "text",
+      "label": "Protectable expression vs. unprotectable elements",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:protectable:status",
+      "type": "dropdown",
+      "label": "Status label — Protectable expression vs. unprotectable elements",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:protectable:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Protectable expression vs. unprotectable elements",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:side_by_side",
+      "type": "text",
+      "label": "Side-by-side comparison prepared?",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:side_by_side:status",
+      "type": "dropdown",
+      "label": "Status label — Side-by-side comparison prepared?",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:side_by_side:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Side-by-side comparison prepared?",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:access",
+      "type": "text",
+      "label": "Access",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:access:status",
+      "type": "dropdown",
+      "label": "Status label — Access",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:access:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Access",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:access_date",
+      "type": "text",
+      "label": "Access date evidence",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:access_date:status",
+      "type": "dropdown",
+      "label": "Status label — Access date evidence",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:access_date:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Access date evidence",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:independent",
+      "type": "text",
+      "label": "Independent creation risk",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:independent:status",
+      "type": "dropdown",
+      "label": "Status label — Independent creation risk",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:independent:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Independent creation risk",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:permission",
+      "type": "text",
+      "label": "Permission or license on record?",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:permission:status",
+      "type": "dropdown",
+      "label": "Status label — Permission or license on record?",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:permission:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Permission or license on record?",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r1:c1",
+      "type": "text",
+      "label": "pdf:B1:B2 row 1 — Party (platform, host, seller, promoter)",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r1:c2",
+      "type": "text",
+      "label": "pdf:B1:B2 row 1 — Inducement evidence",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r1:c3",
+      "type": "text",
+      "label": "pdf:B1:B2 row 1 — Tailored-service evidence",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r1:c4",
+      "type": "checkbox",
+      "label": "pdf:B1:B2 row 1 — Knowledge only?",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r1:c5",
+      "type": "dropdown",
+      "label": "pdf:B1:B2 row 1 — Status",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:B2:r1:c6",
+      "type": "text",
+      "label": "pdf:B1:B2 row 1 — Evidence ref",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r2:c1",
+      "type": "text",
+      "label": "pdf:B1:B2 row 2 — Party (platform, host, seller, promoter)",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r2:c2",
+      "type": "text",
+      "label": "pdf:B1:B2 row 2 — Inducement evidence",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r2:c3",
+      "type": "text",
+      "label": "pdf:B1:B2 row 2 — Tailored-service evidence",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r2:c4",
+      "type": "checkbox",
+      "label": "pdf:B1:B2 row 2 — Knowledge only?",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r2:c5",
+      "type": "dropdown",
+      "label": "pdf:B1:B2 row 2 — Status",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:B2:r2:c6",
+      "type": "text",
+      "label": "pdf:B1:B2 row 2 — Evidence ref",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r3:c1",
+      "type": "text",
+      "label": "pdf:B1:B2 row 3 — Party (platform, host, seller, promoter)",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r3:c2",
+      "type": "text",
+      "label": "pdf:B1:B2 row 3 — Inducement evidence",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r3:c3",
+      "type": "text",
+      "label": "pdf:B1:B2 row 3 — Tailored-service evidence",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r3:c4",
+      "type": "checkbox",
+      "label": "pdf:B1:B2 row 3 — Knowledge only?",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2:r3:c5",
+      "type": "dropdown",
+      "label": "pdf:B1:B2 row 3 — Status",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:B2:r3:c6",
+      "type": "text",
+      "label": "pdf:B1:B2 row 3 — Evidence ref",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2_inducement",
+      "type": "checkbox",
+      "label": "Inducement evidence present",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2_tailoring",
+      "type": "checkbox",
+      "label": "Tailoring evidence present",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2_knowledge_only",
+      "type": "checkbox",
+      "label": "Knowledge only — likely insufficient under Cox",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B2_unknown",
+      "type": "checkbox",
+      "label": "Unknown",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B3_control",
+      "type": "text",
+      "label": "Right and ability to supervise or control",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B3_control:status",
+      "type": "dropdown",
+      "label": "Status label — Right and ability to supervise or control",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:B3_control:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Right and ability to supervise or control",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B3_benefit",
+      "type": "text",
+      "label": "Direct financial benefit",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B3_benefit:status",
+      "type": "dropdown",
+      "label": "Status label — Direct financial benefit",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B1:B3_benefit:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Direct financial benefit",
+      "page": 6,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_fu_purpose",
+      "type": "text",
+      "label": "Fair use — purpose and character",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_fu_nature",
+      "type": "text",
+      "label": "Fair use — nature of the work",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_fu_amount",
+      "type": "text",
+      "label": "Fair use — amount and substantiality",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_fu_market",
+      "type": "text",
+      "label": "Fair use — effect on the market",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_license_defense",
+      "type": "text",
+      "label": "Possible license, implied license, or permission",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_common_source",
+      "type": "text",
+      "label": "Independent creation or common source",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_public_domain",
+      "type": "text",
+      "label": "Public domain or unprotectable elements",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_strongest",
+      "type": "text",
+      "label": "Strongest argument the other party could make",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_no_fu",
+      "type": "checkbox",
+      "label": "No credible fair-use argument identified",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_hold",
+      "type": "checkbox",
+      "label": "HOLD — real fair-use argument exists",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B4_unknown",
+      "type": "checkbox",
+      "label": "Unknown",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01"
+    },
+    {
+      "name": "pdf:B1:B5_ground",
+      "type": "dropdown",
+      "label": "Classification ground",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Copyright",
+        "Trademark",
+        "Impersonation",
+        "Privacy",
+        "None"
+      ]
+    },
+    {
+      "name": "pdf:B1:B5_confidence",
+      "type": "dropdown",
+      "label": "Classification confidence",
+      "page": 7,
+      "section": "Part B · Infringement factors · Suspected use B-01",
+      "options": [
+        "Select",
+        "Verified",
+        "Supported",
+        "Plausible",
+        "Speculative"
+      ]
+    },
+    {
+      "name": "pdf:B2:location",
+      "type": "text",
+      "label": "Location",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:location:status",
+      "type": "dropdown",
+      "label": "Status label — Location",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:location:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Location",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:account",
+      "type": "text",
+      "label": "Account / seller / publisher",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:account:status",
+      "type": "dropdown",
+      "label": "Status label — Account / seller / publisher",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:account:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Account / seller / publisher",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:platform",
+      "type": "text",
+      "label": "Platform or host",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:platform:status",
+      "type": "dropdown",
+      "label": "Status label — Platform or host",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:platform:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Platform or host",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:misuse",
+      "type": "text",
+      "label": "Potential misuse observed",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:misuse:status",
+      "type": "dropdown",
+      "label": "Status label — Potential misuse observed",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:misuse:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Potential misuse observed",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:date_found",
+      "type": "text",
+      "label": "Date found and evidence reference",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:date_found:status",
+      "type": "dropdown",
+      "label": "Status label — Date found and evidence reference",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:date_found:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Date found and evidence reference",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:start",
+      "type": "text",
+      "label": "Earliest known date the use began",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:start:status",
+      "type": "dropdown",
+      "label": "Status label — Earliest known date the use began",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:start:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Earliest known date the use began",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:live",
+      "type": "text",
+      "label": "Still live as of (date checked)",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:live:status",
+      "type": "dropdown",
+      "label": "Status label — Still live as of (date checked)",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:live:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Still live as of (date checked)",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:monetized",
+      "type": "text",
+      "label": "Monetized?",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:monetized:status",
+      "type": "dropdown",
+      "label": "Status label — Monetized?",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:monetized:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Monetized?",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:right_reproduction",
+      "type": "checkbox",
+      "label": "Reproduction (copies)",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:right_derivative",
+      "type": "checkbox",
+      "label": "Derivative work (adaptation, translation, remix)",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:right_distribution",
+      "type": "checkbox",
+      "label": "Distribution (sale, download, sharing)",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:right_performance",
+      "type": "checkbox",
+      "label": "Public performance",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:right_display",
+      "type": "checkbox",
+      "label": "Public display",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:right_digital_audio",
+      "type": "checkbox",
+      "label": "Digital audio transmission (sound recordings only)",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:what",
+      "type": "text",
+      "label": "What was copied",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:what:status",
+      "type": "dropdown",
+      "label": "Status label — What was copied",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:what:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — What was copied",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:how_much",
+      "type": "text",
+      "label": "How much",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:how_much:status",
+      "type": "dropdown",
+      "label": "Status label — How much",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:how_much:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — How much",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:literal",
+      "type": "text",
+      "label": "Literal or close paraphrase?",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:literal:status",
+      "type": "dropdown",
+      "label": "Status label — Literal or close paraphrase?",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:literal:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Literal or close paraphrase?",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:protectable",
+      "type": "text",
+      "label": "Protectable expression vs. unprotectable elements",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:protectable:status",
+      "type": "dropdown",
+      "label": "Status label — Protectable expression vs. unprotectable elements",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:protectable:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Protectable expression vs. unprotectable elements",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:side_by_side",
+      "type": "text",
+      "label": "Side-by-side comparison prepared?",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:side_by_side:status",
+      "type": "dropdown",
+      "label": "Status label — Side-by-side comparison prepared?",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:side_by_side:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Side-by-side comparison prepared?",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:access",
+      "type": "text",
+      "label": "Access",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:access:status",
+      "type": "dropdown",
+      "label": "Status label — Access",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:access:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Access",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:access_date",
+      "type": "text",
+      "label": "Access date evidence",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:access_date:status",
+      "type": "dropdown",
+      "label": "Status label — Access date evidence",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:access_date:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Access date evidence",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:independent",
+      "type": "text",
+      "label": "Independent creation risk",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:independent:status",
+      "type": "dropdown",
+      "label": "Status label — Independent creation risk",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:independent:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Independent creation risk",
+      "page": 8,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:permission",
+      "type": "text",
+      "label": "Permission or license on record?",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:permission:status",
+      "type": "dropdown",
+      "label": "Status label — Permission or license on record?",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:permission:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Permission or license on record?",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r1:c1",
+      "type": "text",
+      "label": "pdf:B2:B2 row 1 — Party (platform, host, seller, promoter)",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r1:c2",
+      "type": "text",
+      "label": "pdf:B2:B2 row 1 — Inducement evidence",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r1:c3",
+      "type": "text",
+      "label": "pdf:B2:B2 row 1 — Tailored-service evidence",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r1:c4",
+      "type": "checkbox",
+      "label": "pdf:B2:B2 row 1 — Knowledge only?",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r1:c5",
+      "type": "dropdown",
+      "label": "pdf:B2:B2 row 1 — Status",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:B2:r1:c6",
+      "type": "text",
+      "label": "pdf:B2:B2 row 1 — Evidence ref",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r2:c1",
+      "type": "text",
+      "label": "pdf:B2:B2 row 2 — Party (platform, host, seller, promoter)",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r2:c2",
+      "type": "text",
+      "label": "pdf:B2:B2 row 2 — Inducement evidence",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r2:c3",
+      "type": "text",
+      "label": "pdf:B2:B2 row 2 — Tailored-service evidence",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r2:c4",
+      "type": "checkbox",
+      "label": "pdf:B2:B2 row 2 — Knowledge only?",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r2:c5",
+      "type": "dropdown",
+      "label": "pdf:B2:B2 row 2 — Status",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:B2:r2:c6",
+      "type": "text",
+      "label": "pdf:B2:B2 row 2 — Evidence ref",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r3:c1",
+      "type": "text",
+      "label": "pdf:B2:B2 row 3 — Party (platform, host, seller, promoter)",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r3:c2",
+      "type": "text",
+      "label": "pdf:B2:B2 row 3 — Inducement evidence",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r3:c3",
+      "type": "text",
+      "label": "pdf:B2:B2 row 3 — Tailored-service evidence",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r3:c4",
+      "type": "checkbox",
+      "label": "pdf:B2:B2 row 3 — Knowledge only?",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2:r3:c5",
+      "type": "dropdown",
+      "label": "pdf:B2:B2 row 3 — Status",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:B2:r3:c6",
+      "type": "text",
+      "label": "pdf:B2:B2 row 3 — Evidence ref",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2_inducement",
+      "type": "checkbox",
+      "label": "Inducement evidence present",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2_tailoring",
+      "type": "checkbox",
+      "label": "Tailoring evidence present",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2_knowledge_only",
+      "type": "checkbox",
+      "label": "Knowledge only — likely insufficient under Cox",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B2_unknown",
+      "type": "checkbox",
+      "label": "Unknown",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B3_control",
+      "type": "text",
+      "label": "Right and ability to supervise or control",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B3_control:status",
+      "type": "dropdown",
+      "label": "Status label — Right and ability to supervise or control",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:B3_control:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Right and ability to supervise or control",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B3_benefit",
+      "type": "text",
+      "label": "Direct financial benefit",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B3_benefit:status",
+      "type": "dropdown",
+      "label": "Status label — Direct financial benefit",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:B2:B3_benefit:ref",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Direct financial benefit",
+      "page": 9,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_fu_purpose",
+      "type": "text",
+      "label": "Fair use — purpose and character",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_fu_nature",
+      "type": "text",
+      "label": "Fair use — nature of the work",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_fu_amount",
+      "type": "text",
+      "label": "Fair use — amount and substantiality",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_fu_market",
+      "type": "text",
+      "label": "Fair use — effect on the market",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_license_defense",
+      "type": "text",
+      "label": "Possible license, implied license, or permission",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_common_source",
+      "type": "text",
+      "label": "Independent creation or common source",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_public_domain",
+      "type": "text",
+      "label": "Public domain or unprotectable elements",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_strongest",
+      "type": "text",
+      "label": "Strongest argument the other party could make",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_no_fu",
+      "type": "checkbox",
+      "label": "No credible fair-use argument identified",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_hold",
+      "type": "checkbox",
+      "label": "HOLD — real fair-use argument exists",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B4_unknown",
+      "type": "checkbox",
+      "label": "Unknown",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02"
+    },
+    {
+      "name": "pdf:B2:B5_ground",
+      "type": "dropdown",
+      "label": "Classification ground",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Copyright",
+        "Trademark",
+        "Impersonation",
+        "Privacy",
+        "None"
+      ]
+    },
+    {
+      "name": "pdf:B2:B5_confidence",
+      "type": "dropdown",
+      "label": "Classification confidence",
+      "page": 10,
+      "section": "Part B · Infringement factors · Suspected use B-02",
+      "options": [
+        "Select",
+        "Verified",
+        "Supported",
+        "Plausible",
+        "Speculative"
+      ]
+    },
+    {
+      "name": "pdf:C1:url_bar",
+      "type": "checkbox",
+      "label": "Full-page screenshot showing URL bar and system date/time",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C1:page_save",
+      "type": "checkbox",
+      "label": "Saved page (HTML or PDF) in addition to the screenshot",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C1:profile",
+      "type": "checkbox",
+      "label": "Uploader or seller profile page captured",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C1:indicators",
+      "type": "checkbox",
+      "label": "Upload date, views, price or sales indicators captured",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C1:video",
+      "type": "checkbox",
+      "label": "Video: download or screen recording plus timestamps",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C1:original",
+      "type": "checkbox",
+      "label": "Dated copy of the matching original section captured",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C1:hashed",
+      "type": "checkbox",
+      "label": "File hashed and hash recorded on its card",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C1:readonly",
+      "type": "checkbox",
+      "label": "Original stored read-only; working copies used",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C1:backup",
+      "type": "checkbox",
+      "label": "Backup copy stored in a second location",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:1:ref",
+      "type": "text",
+      "label": "E-001 Evidence reference / source URL / file name",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:1:ref"
+    },
+    {
+      "name": "entry:1:confidence",
+      "type": "dropdown",
+      "label": "E-001 Result label",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Unverified",
+        "Estimate",
+        "Verified"
+      ],
+      "toolKey": "entry:1:confidence"
+    },
+    {
+      "name": "pdf:C:1:status",
+      "type": "dropdown",
+      "label": "E-001 Status label",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C:1:type",
+      "type": "text",
+      "label": "E-001 Type",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:1:captured",
+      "type": "text",
+      "label": "E-001 Captured (date, time, zone)",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:1:by",
+      "type": "text",
+      "label": "E-001 Captured by",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:1:method",
+      "type": "text",
+      "label": "E-001 Method / tool",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:1:location",
+      "type": "text",
+      "label": "E-001 Storage location",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:1:sha256",
+      "type": "text",
+      "label": "E-001 SHA-256 hash",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:1:support",
+      "type": "text",
+      "label": "E-001 What does this evidence actually support?",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:1:support"
+    },
+    {
+      "name": "pdf:C:1:not_proven",
+      "type": "text",
+      "label": "E-001 What does it NOT prove?",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:2:ref",
+      "type": "text",
+      "label": "E-002 Evidence reference / source URL / file name",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:2:ref"
+    },
+    {
+      "name": "entry:2:confidence",
+      "type": "dropdown",
+      "label": "E-002 Result label",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Unverified",
+        "Estimate",
+        "Verified"
+      ],
+      "toolKey": "entry:2:confidence"
+    },
+    {
+      "name": "pdf:C:2:status",
+      "type": "dropdown",
+      "label": "E-002 Status label",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C:2:type",
+      "type": "text",
+      "label": "E-002 Type",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:2:captured",
+      "type": "text",
+      "label": "E-002 Captured (date, time, zone)",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:2:by",
+      "type": "text",
+      "label": "E-002 Captured by",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:2:method",
+      "type": "text",
+      "label": "E-002 Method / tool",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:2:location",
+      "type": "text",
+      "label": "E-002 Storage location",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:2:sha256",
+      "type": "text",
+      "label": "E-002 SHA-256 hash",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:2:support",
+      "type": "text",
+      "label": "E-002 What does this evidence actually support?",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:2:support"
+    },
+    {
+      "name": "pdf:C:2:not_proven",
+      "type": "text",
+      "label": "E-002 What does it NOT prove?",
+      "page": 11,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:3:ref",
+      "type": "text",
+      "label": "E-003 Evidence reference / source URL / file name",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:3:ref"
+    },
+    {
+      "name": "entry:3:confidence",
+      "type": "dropdown",
+      "label": "E-003 Result label",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Unverified",
+        "Estimate",
+        "Verified"
+      ],
+      "toolKey": "entry:3:confidence"
+    },
+    {
+      "name": "pdf:C:3:status",
+      "type": "dropdown",
+      "label": "E-003 Status label",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C:3:type",
+      "type": "text",
+      "label": "E-003 Type",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:3:captured",
+      "type": "text",
+      "label": "E-003 Captured (date, time, zone)",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:3:by",
+      "type": "text",
+      "label": "E-003 Captured by",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:3:method",
+      "type": "text",
+      "label": "E-003 Method / tool",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:3:location",
+      "type": "text",
+      "label": "E-003 Storage location",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:3:sha256",
+      "type": "text",
+      "label": "E-003 SHA-256 hash",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:3:support",
+      "type": "text",
+      "label": "E-003 What does this evidence actually support?",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:3:support"
+    },
+    {
+      "name": "pdf:C:3:not_proven",
+      "type": "text",
+      "label": "E-003 What does it NOT prove?",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:4:ref",
+      "type": "text",
+      "label": "E-004 Evidence reference / source URL / file name",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:4:ref"
+    },
+    {
+      "name": "entry:4:confidence",
+      "type": "dropdown",
+      "label": "E-004 Result label",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Unverified",
+        "Estimate",
+        "Verified"
+      ],
+      "toolKey": "entry:4:confidence"
+    },
+    {
+      "name": "pdf:C:4:status",
+      "type": "dropdown",
+      "label": "E-004 Status label",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C:4:type",
+      "type": "text",
+      "label": "E-004 Type",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:4:captured",
+      "type": "text",
+      "label": "E-004 Captured (date, time, zone)",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:4:by",
+      "type": "text",
+      "label": "E-004 Captured by",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:4:method",
+      "type": "text",
+      "label": "E-004 Method / tool",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:4:location",
+      "type": "text",
+      "label": "E-004 Storage location",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:4:sha256",
+      "type": "text",
+      "label": "E-004 SHA-256 hash",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:4:support",
+      "type": "text",
+      "label": "E-004 What does this evidence actually support?",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:4:support"
+    },
+    {
+      "name": "pdf:C:4:not_proven",
+      "type": "text",
+      "label": "E-004 What does it NOT prove?",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:5:ref",
+      "type": "text",
+      "label": "E-005 Evidence reference / source URL / file name",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:5:ref"
+    },
+    {
+      "name": "entry:5:confidence",
+      "type": "dropdown",
+      "label": "E-005 Result label",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Unverified",
+        "Estimate",
+        "Verified"
+      ],
+      "toolKey": "entry:5:confidence"
+    },
+    {
+      "name": "pdf:C:5:status",
+      "type": "dropdown",
+      "label": "E-005 Status label",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C:5:type",
+      "type": "text",
+      "label": "E-005 Type",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:5:captured",
+      "type": "text",
+      "label": "E-005 Captured (date, time, zone)",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:5:by",
+      "type": "text",
+      "label": "E-005 Captured by",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:5:method",
+      "type": "text",
+      "label": "E-005 Method / tool",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:5:location",
+      "type": "text",
+      "label": "E-005 Storage location",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:5:sha256",
+      "type": "text",
+      "label": "E-005 SHA-256 hash",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:5:support",
+      "type": "text",
+      "label": "E-005 What does this evidence actually support?",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:5:support"
+    },
+    {
+      "name": "pdf:C:5:not_proven",
+      "type": "text",
+      "label": "E-005 What does it NOT prove?",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:6:ref",
+      "type": "text",
+      "label": "E-006 Evidence reference / source URL / file name",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:6:ref"
+    },
+    {
+      "name": "entry:6:confidence",
+      "type": "dropdown",
+      "label": "E-006 Result label",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Unverified",
+        "Estimate",
+        "Verified"
+      ],
+      "toolKey": "entry:6:confidence"
+    },
+    {
+      "name": "pdf:C:6:status",
+      "type": "dropdown",
+      "label": "E-006 Status label",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C:6:type",
+      "type": "text",
+      "label": "E-006 Type",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:6:captured",
+      "type": "text",
+      "label": "E-006 Captured (date, time, zone)",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:6:by",
+      "type": "text",
+      "label": "E-006 Captured by",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:6:method",
+      "type": "text",
+      "label": "E-006 Method / tool",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:6:location",
+      "type": "text",
+      "label": "E-006 Storage location",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:6:sha256",
+      "type": "text",
+      "label": "E-006 SHA-256 hash",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:6:support",
+      "type": "text",
+      "label": "E-006 What does this evidence actually support?",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:6:support"
+    },
+    {
+      "name": "pdf:C:6:not_proven",
+      "type": "text",
+      "label": "E-006 What does it NOT prove?",
+      "page": 12,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:7:ref",
+      "type": "text",
+      "label": "E-007 Evidence reference / source URL / file name",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:7:ref"
+    },
+    {
+      "name": "entry:7:confidence",
+      "type": "dropdown",
+      "label": "E-007 Result label",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Unverified",
+        "Estimate",
+        "Verified"
+      ],
+      "toolKey": "entry:7:confidence"
+    },
+    {
+      "name": "pdf:C:7:status",
+      "type": "dropdown",
+      "label": "E-007 Status label",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C:7:type",
+      "type": "text",
+      "label": "E-007 Type",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:7:captured",
+      "type": "text",
+      "label": "E-007 Captured (date, time, zone)",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:7:by",
+      "type": "text",
+      "label": "E-007 Captured by",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:7:method",
+      "type": "text",
+      "label": "E-007 Method / tool",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:7:location",
+      "type": "text",
+      "label": "E-007 Storage location",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:7:sha256",
+      "type": "text",
+      "label": "E-007 SHA-256 hash",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:7:support",
+      "type": "text",
+      "label": "E-007 What does this evidence actually support?",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:7:support"
+    },
+    {
+      "name": "pdf:C:7:not_proven",
+      "type": "text",
+      "label": "E-007 What does it NOT prove?",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:8:ref",
+      "type": "text",
+      "label": "E-008 Evidence reference / source URL / file name",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:8:ref"
+    },
+    {
+      "name": "entry:8:confidence",
+      "type": "dropdown",
+      "label": "E-008 Result label",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Unverified",
+        "Estimate",
+        "Verified"
+      ],
+      "toolKey": "entry:8:confidence"
+    },
+    {
+      "name": "pdf:C:8:status",
+      "type": "dropdown",
+      "label": "E-008 Status label",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C:8:type",
+      "type": "text",
+      "label": "E-008 Type",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:8:captured",
+      "type": "text",
+      "label": "E-008 Captured (date, time, zone)",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:8:by",
+      "type": "text",
+      "label": "E-008 Captured by",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:8:method",
+      "type": "text",
+      "label": "E-008 Method / tool",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:8:location",
+      "type": "text",
+      "label": "E-008 Storage location",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:8:sha256",
+      "type": "text",
+      "label": "E-008 SHA-256 hash",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:8:support",
+      "type": "text",
+      "label": "E-008 What does this evidence actually support?",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:8:support"
+    },
+    {
+      "name": "pdf:C:8:not_proven",
+      "type": "text",
+      "label": "E-008 What does it NOT prove?",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:9:ref",
+      "type": "text",
+      "label": "E-009 Evidence reference / source URL / file name",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:9:ref"
+    },
+    {
+      "name": "entry:9:confidence",
+      "type": "dropdown",
+      "label": "E-009 Result label",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Unverified",
+        "Estimate",
+        "Verified"
+      ],
+      "toolKey": "entry:9:confidence"
+    },
+    {
+      "name": "pdf:C:9:status",
+      "type": "dropdown",
+      "label": "E-009 Status label",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C:9:type",
+      "type": "text",
+      "label": "E-009 Type",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:9:captured",
+      "type": "text",
+      "label": "E-009 Captured (date, time, zone)",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:9:by",
+      "type": "text",
+      "label": "E-009 Captured by",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:9:method",
+      "type": "text",
+      "label": "E-009 Method / tool",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:9:location",
+      "type": "text",
+      "label": "E-009 Storage location",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:9:sha256",
+      "type": "text",
+      "label": "E-009 SHA-256 hash",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:9:support",
+      "type": "text",
+      "label": "E-009 What does this evidence actually support?",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:9:support"
+    },
+    {
+      "name": "pdf:C:9:not_proven",
+      "type": "text",
+      "label": "E-009 What does it NOT prove?",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:10:ref",
+      "type": "text",
+      "label": "E-010 Evidence reference / source URL / file name",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:10:ref"
+    },
+    {
+      "name": "entry:10:confidence",
+      "type": "dropdown",
+      "label": "E-010 Result label",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Unverified",
+        "Estimate",
+        "Verified"
+      ],
+      "toolKey": "entry:10:confidence"
+    },
+    {
+      "name": "pdf:C:10:status",
+      "type": "dropdown",
+      "label": "E-010 Status label",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C:10:type",
+      "type": "text",
+      "label": "E-010 Type",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:10:captured",
+      "type": "text",
+      "label": "E-010 Captured (date, time, zone)",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:10:by",
+      "type": "text",
+      "label": "E-010 Captured by",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:10:method",
+      "type": "text",
+      "label": "E-010 Method / tool",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:10:location",
+      "type": "text",
+      "label": "E-010 Storage location",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C:10:sha256",
+      "type": "text",
+      "label": "E-010 SHA-256 hash",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "entry:10:support",
+      "type": "text",
+      "label": "E-010 What does this evidence actually support?",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "entry:10:support"
+    },
+    {
+      "name": "pdf:C:10:not_proven",
+      "type": "text",
+      "label": "E-010 What does it NOT prove?",
+      "page": 13,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r1:c1",
+      "type": "text",
+      "label": "pdf:C3 row 1 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r1:c2",
+      "type": "text",
+      "label": "pdf:C3 row 1 — Date / time",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r1:c3",
+      "type": "text",
+      "label": "pdf:C3 row 1 — Action (captured, copied, transferred, reviewed)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r1:c4",
+      "type": "text",
+      "label": "pdf:C3 row 1 — Person",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r1:c5",
+      "type": "text",
+      "label": "pdf:C3 row 1 — Storage location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r1:c6",
+      "type": "checkbox",
+      "label": "pdf:C3 row 1 — Hash matches?",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r2:c1",
+      "type": "text",
+      "label": "pdf:C3 row 2 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r2:c2",
+      "type": "text",
+      "label": "pdf:C3 row 2 — Date / time",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r2:c3",
+      "type": "text",
+      "label": "pdf:C3 row 2 — Action (captured, copied, transferred, reviewed)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r2:c4",
+      "type": "text",
+      "label": "pdf:C3 row 2 — Person",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r2:c5",
+      "type": "text",
+      "label": "pdf:C3 row 2 — Storage location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r2:c6",
+      "type": "checkbox",
+      "label": "pdf:C3 row 2 — Hash matches?",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r3:c1",
+      "type": "text",
+      "label": "pdf:C3 row 3 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r3:c2",
+      "type": "text",
+      "label": "pdf:C3 row 3 — Date / time",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r3:c3",
+      "type": "text",
+      "label": "pdf:C3 row 3 — Action (captured, copied, transferred, reviewed)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r3:c4",
+      "type": "text",
+      "label": "pdf:C3 row 3 — Person",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r3:c5",
+      "type": "text",
+      "label": "pdf:C3 row 3 — Storage location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r3:c6",
+      "type": "checkbox",
+      "label": "pdf:C3 row 3 — Hash matches?",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r4:c1",
+      "type": "text",
+      "label": "pdf:C3 row 4 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r4:c2",
+      "type": "text",
+      "label": "pdf:C3 row 4 — Date / time",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r4:c3",
+      "type": "text",
+      "label": "pdf:C3 row 4 — Action (captured, copied, transferred, reviewed)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r4:c4",
+      "type": "text",
+      "label": "pdf:C3 row 4 — Person",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r4:c5",
+      "type": "text",
+      "label": "pdf:C3 row 4 — Storage location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r4:c6",
+      "type": "checkbox",
+      "label": "pdf:C3 row 4 — Hash matches?",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r5:c1",
+      "type": "text",
+      "label": "pdf:C3 row 5 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r5:c2",
+      "type": "text",
+      "label": "pdf:C3 row 5 — Date / time",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r5:c3",
+      "type": "text",
+      "label": "pdf:C3 row 5 — Action (captured, copied, transferred, reviewed)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r5:c4",
+      "type": "text",
+      "label": "pdf:C3 row 5 — Person",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r5:c5",
+      "type": "text",
+      "label": "pdf:C3 row 5 — Storage location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r5:c6",
+      "type": "checkbox",
+      "label": "pdf:C3 row 5 — Hash matches?",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r6:c1",
+      "type": "text",
+      "label": "pdf:C3 row 6 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r6:c2",
+      "type": "text",
+      "label": "pdf:C3 row 6 — Date / time",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r6:c3",
+      "type": "text",
+      "label": "pdf:C3 row 6 — Action (captured, copied, transferred, reviewed)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r6:c4",
+      "type": "text",
+      "label": "pdf:C3 row 6 — Person",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r6:c5",
+      "type": "text",
+      "label": "pdf:C3 row 6 — Storage location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r6:c6",
+      "type": "checkbox",
+      "label": "pdf:C3 row 6 — Hash matches?",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r7:c1",
+      "type": "text",
+      "label": "pdf:C3 row 7 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r7:c2",
+      "type": "text",
+      "label": "pdf:C3 row 7 — Date / time",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r7:c3",
+      "type": "text",
+      "label": "pdf:C3 row 7 — Action (captured, copied, transferred, reviewed)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r7:c4",
+      "type": "text",
+      "label": "pdf:C3 row 7 — Person",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r7:c5",
+      "type": "text",
+      "label": "pdf:C3 row 7 — Storage location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r7:c6",
+      "type": "checkbox",
+      "label": "pdf:C3 row 7 — Hash matches?",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r8:c1",
+      "type": "text",
+      "label": "pdf:C3 row 8 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r8:c2",
+      "type": "text",
+      "label": "pdf:C3 row 8 — Date / time",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r8:c3",
+      "type": "text",
+      "label": "pdf:C3 row 8 — Action (captured, copied, transferred, reviewed)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r8:c4",
+      "type": "text",
+      "label": "pdf:C3 row 8 — Person",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r8:c5",
+      "type": "text",
+      "label": "pdf:C3 row 8 — Storage location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C3:r8:c6",
+      "type": "checkbox",
+      "label": "pdf:C3 row 8 — Hash matches?",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "protect:5:1",
+      "type": "text",
+      "label": "Archive location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "protect:5:1"
+    },
+    {
+      "name": "pdf:status:protect:5:1",
+      "type": "dropdown",
+      "label": "Status label — Archive location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:5:1",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Archive location",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "protect:5:0",
+      "type": "text",
+      "label": "Version archived",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog",
+      "toolKey": "protect:5:0"
+    },
+    {
+      "name": "pdf:status:protect:5:0",
+      "type": "dropdown",
+      "label": "Status label — Version archived",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:5:0",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Version archived",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r1:c1",
+      "type": "text",
+      "label": "pdf:C4 row 1 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r1:c2",
+      "type": "text",
+      "label": "pdf:C4 row 1 — Proves (authorship / creation date / publication / registration / transfer / authority)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r1:c3",
+      "type": "dropdown",
+      "label": "pdf:C4 row 1 — Status",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C4:r2:c1",
+      "type": "text",
+      "label": "pdf:C4 row 2 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r2:c2",
+      "type": "text",
+      "label": "pdf:C4 row 2 — Proves (authorship / creation date / publication / registration / transfer / authority)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r2:c3",
+      "type": "dropdown",
+      "label": "pdf:C4 row 2 — Status",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C4:r3:c1",
+      "type": "text",
+      "label": "pdf:C4 row 3 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r3:c2",
+      "type": "text",
+      "label": "pdf:C4 row 3 — Proves (authorship / creation date / publication / registration / transfer / authority)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r3:c3",
+      "type": "dropdown",
+      "label": "pdf:C4 row 3 — Status",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C4:r4:c1",
+      "type": "text",
+      "label": "pdf:C4 row 4 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r4:c2",
+      "type": "text",
+      "label": "pdf:C4 row 4 — Proves (authorship / creation date / publication / registration / transfer / authority)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r4:c3",
+      "type": "dropdown",
+      "label": "pdf:C4 row 4 — Status",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:C4:r5:c1",
+      "type": "text",
+      "label": "pdf:C4 row 5 — Evidence ID",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r5:c2",
+      "type": "text",
+      "label": "pdf:C4 row 5 — Proves (authorship / creation date / publication / registration / transfer / authority)",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog"
+    },
+    {
+      "name": "pdf:C4:r5:c3",
+      "type": "dropdown",
+      "label": "pdf:C4 row 5 — Status",
+      "page": 14,
+      "section": "Part C · Digital evidence catalog",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:D:r1:c5",
+      "type": "dropdown",
+      "label": "pdf:D row 1 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:D:r1:c6",
+      "type": "text",
+      "label": "pdf:D row 1 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r1:c7",
+      "type": "checkbox",
+      "label": "pdf:D row 1 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r2:c5",
+      "type": "dropdown",
+      "label": "pdf:D row 2 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:D:r2:c6",
+      "type": "text",
+      "label": "pdf:D row 2 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r2:c7",
+      "type": "checkbox",
+      "label": "pdf:D row 2 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r3:c5",
+      "type": "dropdown",
+      "label": "pdf:D row 3 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:D:r3:c6",
+      "type": "text",
+      "label": "pdf:D row 3 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r3:c7",
+      "type": "checkbox",
+      "label": "pdf:D row 3 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r4:c5",
+      "type": "dropdown",
+      "label": "pdf:D row 4 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:D:r4:c6",
+      "type": "text",
+      "label": "pdf:D row 4 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r4:c7",
+      "type": "checkbox",
+      "label": "pdf:D row 4 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r5:c5",
+      "type": "dropdown",
+      "label": "pdf:D row 5 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:D:r5:c6",
+      "type": "text",
+      "label": "pdf:D row 5 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r5:c7",
+      "type": "checkbox",
+      "label": "pdf:D row 5 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r6:c5",
+      "type": "dropdown",
+      "label": "pdf:D row 6 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:D:r6:c6",
+      "type": "text",
+      "label": "pdf:D row 6 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r6:c7",
+      "type": "checkbox",
+      "label": "pdf:D row 6 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r7:c5",
+      "type": "dropdown",
+      "label": "pdf:D row 7 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:D:r7:c6",
+      "type": "text",
+      "label": "pdf:D row 7 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r7:c7",
+      "type": "checkbox",
+      "label": "pdf:D row 7 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r8:c5",
+      "type": "dropdown",
+      "label": "pdf:D row 8 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:D:r8:c6",
+      "type": "text",
+      "label": "pdf:D row 8 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r8:c7",
+      "type": "checkbox",
+      "label": "pdf:D row 8 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r9:c5",
+      "type": "dropdown",
+      "label": "pdf:D row 9 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:D:r9:c6",
+      "type": "text",
+      "label": "pdf:D row 9 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r9:c7",
+      "type": "checkbox",
+      "label": "pdf:D row 9 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r10:c5",
+      "type": "dropdown",
+      "label": "pdf:D row 10 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:D:r10:c6",
+      "type": "text",
+      "label": "pdf:D row 10 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:D:r10:c7",
+      "type": "checkbox",
+      "label": "pdf:D row 10 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r1:c2",
+      "type": "text",
+      "label": "pdf:Dx row 1 — Question",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r1:c3",
+      "type": "text",
+      "label": "pdf:Dx row 1 — Why it matters",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r1:c4",
+      "type": "text",
+      "label": "pdf:Dx row 1 — Facts (Part)",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r1:c5",
+      "type": "dropdown",
+      "label": "pdf:Dx row 1 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:Dx:r1:c6",
+      "type": "text",
+      "label": "pdf:Dx row 1 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r1:c7",
+      "type": "checkbox",
+      "label": "pdf:Dx row 1 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r2:c2",
+      "type": "text",
+      "label": "pdf:Dx row 2 — Question",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r2:c3",
+      "type": "text",
+      "label": "pdf:Dx row 2 — Why it matters",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r2:c4",
+      "type": "text",
+      "label": "pdf:Dx row 2 — Facts (Part)",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r2:c5",
+      "type": "dropdown",
+      "label": "pdf:Dx row 2 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:Dx:r2:c6",
+      "type": "text",
+      "label": "pdf:Dx row 2 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r2:c7",
+      "type": "checkbox",
+      "label": "pdf:Dx row 2 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r3:c2",
+      "type": "text",
+      "label": "pdf:Dx row 3 — Question",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r3:c3",
+      "type": "text",
+      "label": "pdf:Dx row 3 — Why it matters",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r3:c4",
+      "type": "text",
+      "label": "pdf:Dx row 3 — Facts (Part)",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r3:c5",
+      "type": "dropdown",
+      "label": "pdf:Dx row 3 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:Dx:r3:c6",
+      "type": "text",
+      "label": "pdf:Dx row 3 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r3:c7",
+      "type": "checkbox",
+      "label": "pdf:Dx row 3 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r4:c2",
+      "type": "text",
+      "label": "pdf:Dx row 4 — Question",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r4:c3",
+      "type": "text",
+      "label": "pdf:Dx row 4 — Why it matters",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r4:c4",
+      "type": "text",
+      "label": "pdf:Dx row 4 — Facts (Part)",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r4:c5",
+      "type": "dropdown",
+      "label": "pdf:Dx row 4 — Priority",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "High",
+        "Med",
+        "Low"
+      ]
+    },
+    {
+      "name": "pdf:Dx:r4:c6",
+      "type": "text",
+      "label": "pdf:Dx row 4 — Assigned to",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:Dx:r4:c7",
+      "type": "checkbox",
+      "label": "pdf:Dx row 4 — Resolved?",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "protect:2:3",
+      "type": "text",
+      "label": "Questions for qualified counsel",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "toolKey": "protect:2:3"
+    },
+    {
+      "name": "pdf:status:protect:2:3",
+      "type": "dropdown",
+      "label": "Status label — Questions for qualified counsel",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:2:3",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Questions for qualified counsel",
+      "page": 15,
+      "section": "Part D · Unanswered legal questions"
+    },
+    {
+      "name": "pdf:E1:r1:c5",
+      "type": "dropdown",
+      "label": "pdf:E1 row 1 — Rank (1 = first)",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "-",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "pdf:E1:r2:c5",
+      "type": "dropdown",
+      "label": "pdf:E1 row 2 — Rank (1 = first)",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "-",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "pdf:E1:r3:c5",
+      "type": "dropdown",
+      "label": "pdf:E1 row 3 — Rank (1 = first)",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "-",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "pdf:E1:r4:c5",
+      "type": "dropdown",
+      "label": "pdf:E1 row 4 — Rank (1 = first)",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "-",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "pdf:E1:r5:c5",
+      "type": "dropdown",
+      "label": "pdf:E1 row 5 — Rank (1 = first)",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "-",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "pdf:E1:r6:c5",
+      "type": "dropdown",
+      "label": "pdf:E1 row 6 — Rank (1 = first)",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "-",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "protect:2:0",
+      "type": "text",
+      "label": "Draft copyright notice",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "toolKey": "protect:2:0"
+    },
+    {
+      "name": "pdf:status:protect:2:0",
+      "type": "dropdown",
+      "label": "Status label — Draft copyright notice",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:2:0",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Draft copyright notice",
+      "page": 16,
+      "section": "Part E · Response options and drafts"
+    },
+    {
+      "name": "protect:2:1",
+      "type": "text",
+      "label": "Draft rights statement",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "toolKey": "protect:2:1"
+    },
+    {
+      "name": "pdf:status:protect:2:1",
+      "type": "dropdown",
+      "label": "Status label — Draft rights statement",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:2:1",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Draft rights statement",
+      "page": 16,
+      "section": "Part E · Response options and drafts"
+    },
+    {
+      "name": "protect:2:2",
+      "type": "text",
+      "label": "Where the notice will appear",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "toolKey": "protect:2:2"
+    },
+    {
+      "name": "pdf:status:protect:2:2",
+      "type": "dropdown",
+      "label": "Status label — Where the notice will appear",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:2:2",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Where the notice will appear",
+      "page": 16,
+      "section": "Part E · Response options and drafts"
+    },
+    {
+      "name": "protect:4:0",
+      "type": "text",
+      "label": "Notice or takedown draft (from template)",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "toolKey": "protect:4:0"
+    },
+    {
+      "name": "pdf:status:protect:4:0",
+      "type": "dropdown",
+      "label": "Status label — Notice or takedown draft (from template)",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:4:0",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Notice or takedown draft (from template)",
+      "page": 16,
+      "section": "Part E · Response options and drafts"
+    },
+    {
+      "name": "protect:4:1",
+      "type": "text",
+      "label": "Recipient or platform",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "toolKey": "protect:4:1"
+    },
+    {
+      "name": "pdf:status:protect:4:1",
+      "type": "dropdown",
+      "label": "Status label — Recipient or platform",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:4:1",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Recipient or platform",
+      "page": 16,
+      "section": "Part E · Response options and drafts"
+    },
+    {
+      "name": "protect:4:2",
+      "type": "text",
+      "label": "Evidence to attach",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "toolKey": "protect:4:2"
+    },
+    {
+      "name": "pdf:status:protect:4:2",
+      "type": "dropdown",
+      "label": "Status label — Evidence to attach",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:4:2",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Evidence to attach",
+      "page": 16,
+      "section": "Part E · Response options and drafts"
+    },
+    {
+      "name": "protect:4:3",
+      "type": "text",
+      "label": "Release decision (human only)",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "toolKey": "protect:4:3"
+    },
+    {
+      "name": "pdf:status:protect:4:3",
+      "type": "dropdown",
+      "label": "Status label — Release decision (human only)",
+      "page": 16,
+      "section": "Part E · Response options and drafts",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:4:3",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Release decision (human only)",
+      "page": 16,
+      "section": "Part E · Response options and drafts"
+    },
+    {
+      "name": "pdf:F1:r1:c3",
+      "type": "text",
+      "label": "pdf:F1 row 1 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r1:c4",
+      "type": "text",
+      "label": "pdf:F1 row 1 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r1:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 1 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r2:c3",
+      "type": "text",
+      "label": "pdf:F1 row 2 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r2:c4",
+      "type": "text",
+      "label": "pdf:F1 row 2 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r2:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 2 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r3:c3",
+      "type": "text",
+      "label": "pdf:F1 row 3 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r3:c4",
+      "type": "text",
+      "label": "pdf:F1 row 3 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r3:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 3 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r4:c3",
+      "type": "text",
+      "label": "pdf:F1 row 4 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r4:c4",
+      "type": "text",
+      "label": "pdf:F1 row 4 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r4:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 4 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r5:c3",
+      "type": "text",
+      "label": "pdf:F1 row 5 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r5:c4",
+      "type": "text",
+      "label": "pdf:F1 row 5 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r5:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 5 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r6:c3",
+      "type": "text",
+      "label": "pdf:F1 row 6 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r6:c4",
+      "type": "text",
+      "label": "pdf:F1 row 6 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r6:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 6 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r7:c3",
+      "type": "text",
+      "label": "pdf:F1 row 7 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r7:c4",
+      "type": "text",
+      "label": "pdf:F1 row 7 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r7:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 7 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r8:c3",
+      "type": "text",
+      "label": "pdf:F1 row 8 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r8:c4",
+      "type": "text",
+      "label": "pdf:F1 row 8 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r8:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 8 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r9:c3",
+      "type": "text",
+      "label": "pdf:F1 row 9 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r9:c4",
+      "type": "text",
+      "label": "pdf:F1 row 9 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r9:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 9 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r10:c3",
+      "type": "text",
+      "label": "pdf:F1 row 10 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r10:c4",
+      "type": "text",
+      "label": "pdf:F1 row 10 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r10:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 10 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r11:c3",
+      "type": "text",
+      "label": "pdf:F1 row 11 — Owner",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r11:c4",
+      "type": "text",
+      "label": "pdf:F1 row 11 — Due date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F1:r11:c5",
+      "type": "checkbox",
+      "label": "pdf:F1 row 11 — Done",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "protect:3:3",
+      "type": "text",
+      "label": "Follow-up needed",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package",
+      "toolKey": "protect:3:3"
+    },
+    {
+      "name": "pdf:status:protect:3:3",
+      "type": "dropdown",
+      "label": "Status label — Follow-up needed",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:3:3",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Follow-up needed",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "protect:5:2",
+      "type": "text",
+      "label": "Next review or update date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package",
+      "toolKey": "protect:5:2"
+    },
+    {
+      "name": "pdf:status:protect:5:2",
+      "type": "dropdown",
+      "label": "Status label — Next review or update date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:5:2",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Next review or update date",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "protect:5:3",
+      "type": "text",
+      "label": "Responsible person",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package",
+      "toolKey": "protect:5:3"
+    },
+    {
+      "name": "pdf:status:protect:5:3",
+      "type": "dropdown",
+      "label": "Status label — Responsible person",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package",
+      "options": [
+        "Select",
+        "Documented",
+        "Reported",
+        "Uncertain",
+        "Assumed",
+        "N/A"
+      ]
+    },
+    {
+      "name": "pdf:ref:protect:5:3",
+      "type": "text",
+      "label": "Evidence ref (Part C ID) — Responsible person",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F2:r1:c4",
+      "type": "checkbox",
+      "label": "pdf:F2 row 1 — Included",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F2:r2:c4",
+      "type": "checkbox",
+      "label": "pdf:F2 row 2 — Included",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F2:r3:c4",
+      "type": "checkbox",
+      "label": "pdf:F2 row 3 — Included",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F2:r4:c4",
+      "type": "checkbox",
+      "label": "pdf:F2 row 4 — Included",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F2:r5:c4",
+      "type": "checkbox",
+      "label": "pdf:F2 row 5 — Included",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F2:r6:c4",
+      "type": "checkbox",
+      "label": "pdf:F2 row 6 — Included",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F2:r7:c4",
+      "type": "checkbox",
+      "label": "pdf:F2 row 7 — Included",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F2:r8:c4",
+      "type": "checkbox",
+      "label": "pdf:F2 row 8 — Included",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "pdf:F2:r9:c4",
+      "type": "checkbox",
+      "label": "pdf:F2 row 9 — Included",
+      "page": 17,
+      "section": "Part F · Next steps and formal review package"
+    },
+    {
+      "name": "gate:0",
+      "type": "checkbox",
+      "label": "Gate 1. Truth: factual accuracy, source and claim verification",
+      "page": 18,
+      "section": "Part G · Ten review gates",
+      "toolKey": "gate:0"
+    },
+    {
+      "name": "pdf:G:0:notes",
+      "type": "text",
+      "label": "Gate 1 notes (what was checked, any gaps)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:0:initials",
+      "type": "text",
+      "label": "Gate 1 initials",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:0:date",
+      "type": "text",
+      "label": "Gate 1 date",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "gate:1",
+      "type": "checkbox",
+      "label": "Gate 2. Function: works as designed and as intended",
+      "page": 18,
+      "section": "Part G · Ten review gates",
+      "toolKey": "gate:1"
+    },
+    {
+      "name": "pdf:G:1:notes",
+      "type": "text",
+      "label": "Gate 2 notes (what was checked, any gaps)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:1:initials",
+      "type": "text",
+      "label": "Gate 2 initials",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:1:date",
+      "type": "text",
+      "label": "Gate 2 date",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "gate:2",
+      "type": "checkbox",
+      "label": "Gate 3. Resilience: stable and repeatable; withstands misuse, change, or error",
+      "page": 18,
+      "section": "Part G · Ten review gates",
+      "toolKey": "gate:2"
+    },
+    {
+      "name": "pdf:G:2:notes",
+      "type": "text",
+      "label": "Gate 3 notes (what was checked, any gaps)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:2:initials",
+      "type": "text",
+      "label": "Gate 3 initials",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:2:date",
+      "type": "text",
+      "label": "Gate 3 date",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "gate:3",
+      "type": "checkbox",
+      "label": "Gate 4. Experience: clear, engaging, useful, and age-appropriate",
+      "page": 18,
+      "section": "Part G · Ten review gates",
+      "toolKey": "gate:3"
+    },
+    {
+      "name": "pdf:G:3:notes",
+      "type": "text",
+      "label": "Gate 4 notes (what was checked, any gaps)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:3:initials",
+      "type": "text",
+      "label": "Gate 4 initials",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:3:date",
+      "type": "text",
+      "label": "Gate 4 date",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "gate:4",
+      "type": "checkbox",
+      "label": "Gate 5. Design: clear, usable, accessible, and on-brand",
+      "page": 18,
+      "section": "Part G · Ten review gates",
+      "toolKey": "gate:4"
+    },
+    {
+      "name": "pdf:G:4:notes",
+      "type": "text",
+      "label": "Gate 5 notes (what was checked, any gaps)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:4:initials",
+      "type": "text",
+      "label": "Gate 5 initials",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:4:date",
+      "type": "text",
+      "label": "Gate 5 date",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "gate:5",
+      "type": "checkbox",
+      "label": "Gate 6. Legal/Rights: copyright, trademark, and permission risk review",
+      "page": 18,
+      "section": "Part G · Ten review gates",
+      "toolKey": "gate:5"
+    },
+    {
+      "name": "pdf:G:5:notes",
+      "type": "text",
+      "label": "Gate 6 notes (what was checked, any gaps)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:5:initials",
+      "type": "text",
+      "label": "Gate 6 initials",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:5:date",
+      "type": "text",
+      "label": "Gate 6 date",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "gate:6",
+      "type": "checkbox",
+      "label": "Gate 7. Evidence: source documentation and validation",
+      "page": 18,
+      "section": "Part G · Ten review gates",
+      "toolKey": "gate:6"
+    },
+    {
+      "name": "pdf:G:6:notes",
+      "type": "text",
+      "label": "Gate 7 notes (what was checked, any gaps)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:6:initials",
+      "type": "text",
+      "label": "Gate 7 initials",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:6:date",
+      "type": "text",
+      "label": "Gate 7 date",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "gate:7",
+      "type": "checkbox",
+      "label": "Gate 8. Business Value: practical, useful, and scalable",
+      "page": 18,
+      "section": "Part G · Ten review gates",
+      "toolKey": "gate:7"
+    },
+    {
+      "name": "pdf:G:7:notes",
+      "type": "text",
+      "label": "Gate 8 notes (what was checked, any gaps)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:7:initials",
+      "type": "text",
+      "label": "Gate 8 initials",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:7:date",
+      "type": "text",
+      "label": "Gate 8 date",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "gate:8",
+      "type": "checkbox",
+      "label": "Gate 9. Future Value: long-term impact and scalability",
+      "page": 18,
+      "section": "Part G · Ten review gates",
+      "toolKey": "gate:8"
+    },
+    {
+      "name": "pdf:G:8:notes",
+      "type": "text",
+      "label": "Gate 9 notes (what was checked, any gaps)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:8:initials",
+      "type": "text",
+      "label": "Gate 9 initials",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:8:date",
+      "type": "text",
+      "label": "Gate 9 date",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "gate:9",
+      "type": "checkbox",
+      "label": "Gate 10. Asset Preservation: version control and asset register",
+      "page": 18,
+      "section": "Part G · Ten review gates",
+      "toolKey": "gate:9"
+    },
+    {
+      "name": "pdf:G:9:notes",
+      "type": "text",
+      "label": "Gate 10 notes (what was checked, any gaps)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:9:initials",
+      "type": "text",
+      "label": "Gate 10 initials",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:9:date",
+      "type": "text",
+      "label": "Gate 10 date",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:G:count",
+      "type": "text",
+      "label": "Gates checked (of 10)",
+      "page": 18,
+      "section": "Part G · Ten review gates"
+    },
+    {
+      "name": "pdf:H:fields",
+      "type": "text",
+      "label": "Recorded app fields (of 24)",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:H:entries",
+      "type": "text",
+      "label": "Evidence entries",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:H:gates",
+      "type": "text",
+      "label": "Reviewer-checked gates (of 10)",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:H:holds",
+      "type": "text",
+      "label": "Open HOLD flags (authority, fair use, other)",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:H:ack",
+      "type": "checkbox",
+      "label": "I have reviewed this record and understand it is not a legal determination.",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:H:name",
+      "type": "text",
+      "label": "Reviewer name (typed)",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:H:date",
+      "type": "text",
+      "label": "Date",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r1:c1",
+      "type": "text",
+      "label": "pdf:log row 1 — Date",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r1:c2",
+      "type": "text",
+      "label": "pdf:log row 1 — Version",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r1:c3",
+      "type": "text",
+      "label": "pdf:log row 1 — Part(s) changed",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r1:c4",
+      "type": "text",
+      "label": "pdf:log row 1 — Change",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r1:c5",
+      "type": "text",
+      "label": "pdf:log row 1 — By",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r2:c1",
+      "type": "text",
+      "label": "pdf:log row 2 — Date",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r2:c2",
+      "type": "text",
+      "label": "pdf:log row 2 — Version",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r2:c3",
+      "type": "text",
+      "label": "pdf:log row 2 — Part(s) changed",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r2:c4",
+      "type": "text",
+      "label": "pdf:log row 2 — Change",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r2:c5",
+      "type": "text",
+      "label": "pdf:log row 2 — By",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r3:c1",
+      "type": "text",
+      "label": "pdf:log row 3 — Date",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r3:c2",
+      "type": "text",
+      "label": "pdf:log row 3 — Version",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r3:c3",
+      "type": "text",
+      "label": "pdf:log row 3 — Part(s) changed",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r3:c4",
+      "type": "text",
+      "label": "pdf:log row 3 — Change",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r3:c5",
+      "type": "text",
+      "label": "pdf:log row 3 — By",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r4:c1",
+      "type": "text",
+      "label": "pdf:log row 4 — Date",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r4:c2",
+      "type": "text",
+      "label": "pdf:log row 4 — Version",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r4:c3",
+      "type": "text",
+      "label": "pdf:log row 4 — Part(s) changed",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r4:c4",
+      "type": "text",
+      "label": "pdf:log row 4 — Change",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r4:c5",
+      "type": "text",
+      "label": "pdf:log row 4 — By",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r5:c1",
+      "type": "text",
+      "label": "pdf:log row 5 — Date",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r5:c2",
+      "type": "text",
+      "label": "pdf:log row 5 — Version",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r5:c3",
+      "type": "text",
+      "label": "pdf:log row 5 — Part(s) changed",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r5:c4",
+      "type": "text",
+      "label": "pdf:log row 5 — Change",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r5:c5",
+      "type": "text",
+      "label": "pdf:log row 5 — By",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r6:c1",
+      "type": "text",
+      "label": "pdf:log row 6 — Date",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r6:c2",
+      "type": "text",
+      "label": "pdf:log row 6 — Version",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r6:c3",
+      "type": "text",
+      "label": "pdf:log row 6 — Part(s) changed",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r6:c4",
+      "type": "text",
+      "label": "pdf:log row 6 — Change",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r6:c5",
+      "type": "text",
+      "label": "pdf:log row 6 — By",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r7:c1",
+      "type": "text",
+      "label": "pdf:log row 7 — Date",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r7:c2",
+      "type": "text",
+      "label": "pdf:log row 7 — Version",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r7:c3",
+      "type": "text",
+      "label": "pdf:log row 7 — Part(s) changed",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r7:c4",
+      "type": "text",
+      "label": "pdf:log row 7 — Change",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r7:c5",
+      "type": "text",
+      "label": "pdf:log row 7 — By",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r8:c1",
+      "type": "text",
+      "label": "pdf:log row 8 — Date",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r8:c2",
+      "type": "text",
+      "label": "pdf:log row 8 — Version",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r8:c3",
+      "type": "text",
+      "label": "pdf:log row 8 — Part(s) changed",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r8:c4",
+      "type": "text",
+      "label": "pdf:log row 8 — Change",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    },
+    {
+      "name": "pdf:log:r8:c5",
+      "type": "text",
+      "label": "pdf:log row 8 — By",
+      "page": 19,
+      "section": "Part H · Human review and export"
+    }
+  ]
+}

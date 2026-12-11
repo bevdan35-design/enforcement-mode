@@ -101,10 +101,44 @@ See the notes in the handoff for what was tested locally versus what remains unv
 
 ## Importing a record
 
-Use **Import JSON record** in the Human review & export step to load:
+Use **Import record or PDF** in the Human review & export step to load:
 
 - the blank record at `assets/blank-record.json` (also linked in the app),
 - a record previously exported from the app (`enforcement-review.json`), or
 - the TITANIUM V9.1 PDF field map (its `toolRecordTemplate` is used).
 
 Imports are validated field by field. Unknown keys, invalid gates, and empty evidence entries are dropped, and unknown confidence levels become `Unverified`. Importing never unlocks export: the human-review acknowledgment is cleared and must be checked again. Files over 2 MB are rejected, and replacing a session that has content asks for confirmation first. Data stays in the browser.
+
+## Fillable review PDF
+
+### Download
+
+| File | In this repo | Direct download | Live site |
+|---|---|---|---|
+| Fillable review PDF | [titanium-v9.1-copyright-evidence-review.pdf](assets/titanium-v9.1-copyright-evidence-review.pdf) | [Download](https://raw.githubusercontent.com/bevdan35-design/enforcement-mode/main/assets/titanium-v9.1-copyright-evidence-review.pdf) | [Open](https://bevdan35-design.github.io/enforcement-mode/assets/titanium-v9.1-copyright-evidence-review.pdf) |
+| Field map (JSON) | [titanium-v9.1-field-map.json](assets/titanium-v9.1-field-map.json) | [Download](https://raw.githubusercontent.com/bevdan35-design/enforcement-mode/main/assets/titanium-v9.1-field-map.json) | [Open](https://bevdan35-design.github.io/enforcement-mode/assets/titanium-v9.1-field-map.json) |
+| PDF-to-record converter | [pdf_to_record.py](tools/pdf_to_record.py) | [Download](https://raw.githubusercontent.com/bevdan35-design/enforcement-mode/main/tools/pdf_to_record.py) | Not deployed (repo only) |
+
+Direct-download links point at `main` and work once this change is merged. Live-site links (GitHub Pages) work a minute or two after merge, when Pages redeploys from `main`.
+The app also links the PDF and field map under **Import record or PDF**.
+
+`assets/titanium-v9.1-copyright-evidence-review.pdf` is a 19-page fillable version of the TITANIUM V9.1
+Copyright Evidence Review Template (727 fields). Fields tagged **APP** use this tool's exact record keys:
+the 24 Protect your work fields (`protect:S:F`), the ten gates (`gate:N`) and ten evidence cards
+(`entry:N:ref`, `entry:N:support`, `entry:N:confidence`). Fields starting with `pdf:` stay in the PDF.
+
+`assets/titanium-v9.1-field-map.json` lists every PDF field and includes a blank app record
+(`toolRecordTemplate`), so it can be loaded with **Import record or PDF**.
+
+To move a filled PDF into the app, press **Import record or PDF** and choose the PDF. The app reads the APP-tagged
+fields in the browser (nothing is uploaded) using the bundled [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT,
+`js/vendor/pdf-lib.min.js`). Evidence cards missing a reference or support text are skipped and listed.
+
+Offline alternative, the command-line converter:
+
+```
+pip install pypdf
+python tools/pdf_to_record.py filled.pdf enforcement-review-from-pdf.json
+```
+
+Then import the JSON file. The PDF's human-review acknowledgment is never carried over; re-check it in the app before exporting.

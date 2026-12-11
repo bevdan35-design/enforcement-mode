@@ -1,6 +1,6 @@
 /* Enforcement Mode service worker — caches the site shell for offline use.
    Bump CACHE when the shell files change so clients replace the old cache. */
-const CACHE = "enforcement-mode-pwa-v4";
+const CACHE = "enforcement-mode-pwa-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const SHELL = [
   "./css/luxury.css",
   "./js/app.js",
   "./js/pwa.js",
+  "./js/vendor/pdf-lib.min.js",
   "./assets/blank-record.json",
   "./manifest.webmanifest",
   "./assets/mark.svg",
