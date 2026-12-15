@@ -200,6 +200,40 @@
           <label class="field" data-tpl-for="takedown">What was copied?
             <textarea id="tpl-what" placeholder="Example: my full trailer was re-uploaded with my logo cut off"></textarea>
           </label>
+          <div class="fair-check" id="fair-check" data-tpl-for="takedown">
+            <h3 class="look-sub">Fair use check</h3>
+            <p class="help">Before you make a takedown draft, answer these four questions. They are the four things US copyright law weighs when it decides fair use. Your answers don&rsquo;t decide anything: this is a checklist to help you stop and think, and only you or a qualified attorney can judge your case.</p>
+            <fieldset>
+              <legend>1. Purpose: why did they use it?</legend>
+              <p class="hint">Commentary, a review, teaching, news, or parody can be fair use. Copying it to take the place of yours usually is not.</p>
+              <label class="check"><input type="radio" name="fair-purpose" value="copy" data-lean="no" data-short="they just copied it"> They just copied it, or they share or sell it in place of mine</label>
+              <label class="check"><input type="radio" name="fair-purpose" value="new" data-lean="fair" data-short="they added commentary, review, teaching, news or parody"> They added something new, like commentary, a review, teaching, news, or parody</label>
+              <label class="check"><input type="radio" name="fair-purpose" value="unsure" data-lean="unsure" data-short="not sure"> Not sure</label>
+            </fieldset>
+            <fieldset>
+              <legend>2. Kind of work: what did they use?</legend>
+              <p class="hint">Creative work like a book, song, picture, cover, or video gets more protection than plain facts.</p>
+              <label class="check"><input type="radio" name="fair-kind" value="creative" data-lean="no" data-short="creative work"> Creative work, like a story, song, picture, cover, or video</label>
+              <label class="check"><input type="radio" name="fair-kind" value="facts" data-lean="fair" data-short="mostly facts or information"> Mostly facts or information</label>
+              <label class="check"><input type="radio" name="fair-kind" value="unsure" data-lean="unsure" data-short="not sure"> Not sure</label>
+            </fieldset>
+            <fieldset>
+              <legend>3. How much did they use?</legend>
+              <p class="hint">A line or two is safer for them than a chapter, the whole cover, or the whole video.</p>
+              <label class="check"><input type="radio" name="fair-amount" value="all" data-lean="no" data-short="all of it or the heart of it"> All of it, or the most important part</label>
+              <label class="check"><input type="radio" name="fair-amount" value="small" data-lean="fair" data-short="a small part, like a short quote or clip"> A small part, like a short quote or a short clip</label>
+              <label class="check"><input type="radio" name="fair-amount" value="unsure" data-lean="unsure" data-short="not sure"> Not sure</label>
+            </fieldset>
+            <fieldset>
+              <legend>4. Market harm: does it take sales or views from you?</legend>
+              <p class="hint">If people can get your work from their copy instead of from you, it is less likely to be fair use.</p>
+              <label class="check"><input type="radio" name="fair-market" value="harm" data-lean="no" data-short="yes, it can replace mine"> Yes, people could use their copy instead of buying or watching mine</label>
+              <label class="check"><input type="radio" name="fair-market" value="none" data-lean="fair" data-short="no, it does not replace mine"> No, it doesn&rsquo;t take the place of mine</label>
+              <label class="check"><input type="radio" name="fair-market" value="unsure" data-lean="unsure" data-short="not sure"> Not sure</label>
+            </fieldset>
+            <p class="status warning" id="fair-status" role="status" aria-live="polite">Answer all four questions. Your answers are added to the BEFORE YOU SEND notes in your draft.</p>
+            <p class="fine">A takedown notice is made under penalty of perjury. Sending one about a real fair use can make you liable for damages. If you are not sure, ask a qualified attorney before you send.</p>
+          </div>
           <div class="controls">
             <button type="button" class="tool" id="tpl-make">Make draft</button>
           </div>
@@ -240,6 +274,14 @@
   
   <style>
     #templates [data-tpl-for][hidden] { display: none; }
+    .fair-check { border: 1px solid var(--gold); border-radius: 12px; padding: 14px 16px; margin: 4px 0 20px; background: var(--ink); }
+    .fair-check .look-sub { margin-top: 0; }
+    .fair-check fieldset { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+    .fair-check legend { padding: 0; margin: 0 0 4px; font-weight: 600; font-size: 1.05rem; color: var(--parchment); }
+    .fair-check .hint { margin: 0 0 6px; font-size: 0.95rem; color: var(--muted); }
+    .fair-check .check { font-weight: 400; padding: 6px 0; color: var(--parchment); }
+    .fair-check .check input { width: 20px; height: 20px; flex: 0 0 auto; }
+    .fair-check .fine { margin: 12px 0 0; font-size: 0.9rem; color: var(--muted); }
     @media print { #templates { display: none !important; } }
   </style>
   <script>
@@ -294,9 +336,59 @@
         "BEFORE YOU SEND (delete this part):\n" +
         "- Fix every word in [brackets].\n" +
         "- Statement 5 is made under penalty of perjury. A false or careless claim can make you responsible for damages.\n" +
-        "- Think about fair use (quotes, reviews, commentary, parody) before you send. If you are not sure, ask a qualified attorney.\n" +
+        fairNotes() +
         "- Many platforms (for example YouTube, TikTok, Instagram, Facebook) ask you to use their own copyright form. You can copy these answers into it.\n" +
         "- Enforcement Mode never sends this for you.";
+    }
+
+    var FAIR = [["purpose", "Purpose"], ["kind", "Kind of work"], ["amount", "How much"], ["market", "Market harm"]];
+
+    function fairAnswers() {
+      return FAIR.map(function (f) {
+        var el = document.querySelector('#fair-check input[name="fair-' + f[0] + '"]:checked');
+        return { label: f[1], lean: el ? el.getAttribute("data-lean") : "", short: el ? el.getAttribute("data-short") : "" };
+      });
+    }
+
+    function fairNotes() {
+      var a = fairAnswers();
+      var done = a.filter(function (x) { return x.lean; }).length;
+      var lines = "- Your fair use check" + (done < 4 ? " (" + done + " of 4 answered)" : "") + ":\n";
+      a.forEach(function (x, i) {
+        lines += "   " + (i + 1) + ". " + x.label + ": " + (x.short || "not answered yet") + "\n";
+      });
+      var lean = a.some(function (x) { return x.lean === "fair" || x.lean === "unsure"; });
+      if (done < 4) {
+        lines += "- Finish the fair use check before you send. If you are not sure, ask a qualified attorney.\n";
+      } else if (lean) {
+        lines += "- Some answers point toward fair use, or you are not sure. Talk to a qualified attorney before you send.\n";
+      } else {
+        lines += "- Your answers do not point toward fair use, but that is not a legal ruling. If you are not sure, ask a qualified attorney.\n";
+      }
+      return lines;
+    }
+
+    function refreshFair() {
+      var st = $("fair-status");
+      if (!st) return;
+      var a = fairAnswers();
+      var done = a.filter(function (x) { return x.lean; }).length;
+      var lean = a.some(function (x) { return x.lean === "fair" || x.lean === "unsure"; });
+      if (done < 4) {
+        st.className = "status warning";
+        st.textContent = done
+          ? done + " of 4 answered. Answer all four before you make your draft."
+          : "Answer all four questions. Your answers are added to the BEFORE YOU SEND notes in your draft.";
+      } else if (lean) {
+        st.className = "status warning";
+        st.textContent = "Some of your answers point toward fair use, or you are not sure. Before you send a sworn notice, talk to a qualified attorney.";
+      } else {
+        st.className = "status ok";
+        st.textContent = "Your answers don't point toward fair use. That is not a legal ruling. Read your draft and statement 5 carefully before you sign.";
+      }
+      if ($("tpl-kind").value === "takedown" && $("tpl-out").value.trim()) {
+        st.textContent += " Press Make draft again to add your new answers.";
+      }
     }
 
     function refreshStatus() {
@@ -381,6 +473,7 @@
     }
 
     $("tpl-kind").addEventListener("change", function () { showFields(); });
+    document.querySelectorAll("#fair-check input[type=radio]").forEach(function (r) { r.addEventListener("change", refreshFair); });
     $("tpl-make").addEventListener("click", function () { $("tpl-out").value = build(); refreshStatus(); });
     $("tpl-out").addEventListener("input", refreshStatus);
     $("tpl-fill").addEventListener("click", fillFromRecord);
@@ -388,6 +481,7 @@
     $("tpl-save").addEventListener("click", putInRecord);
     showFields();
     refreshStatus();
+    refreshFair();
   })();
   </script>
   <style>
