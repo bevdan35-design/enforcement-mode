@@ -246,6 +246,91 @@
             <button type="button" class="tool" id="tpl-save" disabled>Put in my record</button>
           </div>
         </section>
+        <section class="app-panel" id="strikes" aria-labelledby="strike-heading">
+          <h2 id="strike-heading">Got a strike?</h2>
+          <p class="help">If YouTube put a strike on your channel, start here. These rules come from YouTube's own help pages as read in December 2026. YouTube can change them, so also read the notice YouTube sent you. This is general information, not legal advice.</p>
+          <div class="strike-grid">
+            <article class="strike-card">
+              <h3 class="look-sub">Copyright strike</h3>
+              <p>Someone sent YouTube a legal request to remove your video. Even a first one is a strike.</p>
+              <ul>
+                <li>It expires 90 days after it was given, once you finish YouTube's Copyright School.</li>
+                <li>3 strikes within 90 days and your channel can be removed.</li>
+                <li>If YouTube says the removal is <strong>scheduled</strong>, you have 7 days to delete the video and avoid the strike.</li>
+                <li>A Content ID claim is not a strike.</li>
+                <li><strong>Ways to clear it:</strong> wait it out, ask the person to take back their request (a retraction), or send a counter notification if it was a mistake or fair use.</li>
+              </ul>
+            </article>
+            <article class="strike-card">
+              <h3 class="look-sub">Community Guidelines strike</h3>
+              <p>YouTube says a video broke its rules. The first time is usually only a warning, with no penalty.</p>
+              <ul>
+                <li><strong>1st strike:</strong> 1 week with no uploads, live streams, Premieres, custom thumbnails or posts. Scheduled public videos turn private.</li>
+                <li><strong>2nd strike</strong> within 90 days: 2 weeks with no posting.</li>
+                <li><strong>3rd strike</strong> within 90 days: your channel may be removed.</li>
+                <li>Each strike stays on your channel for 90 days.</li>
+                <li><strong>Think YouTube got it wrong?</strong> You can appeal in YouTube Studio.</li>
+              </ul>
+            </article>
+          </div>
+          <p class="status">A one-week freeze on uploads matches a first Community Guidelines strike, not a copyright strike.</p>
+          <p class="strike-src">YouTube's pages: <a href="https://support.google.com/youtube/answer/2814000" target="_blank" rel="noopener noreferrer">copyright strikes</a> · <a href="https://support.google.com/youtube/answer/2802032" target="_blank" rel="noopener noreferrer">Community Guidelines strikes</a> · <a href="https://support.google.com/youtube/answer/2807684" target="_blank" rel="noopener noreferrer">counter notifications</a></p>
+
+          <h3 class="look-sub">Strike tracker</h3>
+          <p class="help">Add each strike to see when it should expire. Saved in this browser only.</p>
+          <label class="field">Kind of strike
+            <select id="sk-type">
+              <option value="cg">Community Guidelines strike</option>
+              <option value="cr">Copyright strike</option>
+            </select>
+          </label>
+          <label class="field">Date YouTube gave it
+            <input type="date" id="sk-date">
+          </label>
+          <label class="field">Video or note (optional)
+            <input type="text" id="sk-note" placeholder="Example: my podcast clip from Dec 1">
+          </label>
+          <p class="error" id="sk-error" role="alert"></p>
+          <div class="controls"><button type="button" class="tool" id="sk-add">Add strike</button></div>
+          <p class="status" id="sk-sum" role="status" aria-live="polite"></p>
+          <ul class="sk-list" id="sk-list"></ul>
+
+          <h3 class="look-sub">Counter notification or appeal draft</h3>
+          <p class="help">Make a starting draft to copy into YouTube Studio. Drafts only: nothing is sent for you. Nothing you type in this part is saved.</p>
+          <label class="field">Which draft do you need?
+            <select id="ap-kind">
+              <option value="counter">Copyright strike: counter notification</option>
+              <option value="appeal">Community Guidelines strike: appeal</option>
+            </select>
+          </label>
+          <label class="field">Link to the removed video
+            <input type="url" id="ap-video" placeholder="https://www.youtube.com/watch?v=">
+          </label>
+          <label class="field" data-ap-for="appeal">Channel name
+            <input type="text" id="ap-channel" placeholder="Your channel name">
+          </label>
+          <label class="field" data-ap-for="appeal">Policy YouTube named
+            <input type="text" id="ap-policy" placeholder="Example: Harassment, Spam">
+          </label>
+          <label class="field" data-ap-for="counter">Full legal name (not a company name)
+            <input type="text" id="ap-name" autocomplete="name">
+          </label>
+          <label class="field" data-ap-for="counter">Mailing address
+            <input type="text" id="ap-address" autocomplete="street-address">
+          </label>
+          <label class="field" data-ap-for="counter">Phone number
+            <input type="text" id="ap-phone" autocomplete="tel" inputmode="tel">
+          </label>
+          <label class="field">Why was this a mistake? Say it in your own words
+            <textarea id="ap-why" placeholder="Example: this is my own song, and I own the rights. Or: I used a 10-second clip to review it, which I believe is fair use."></textarea>
+          </label>
+          <div class="controls"><button type="button" class="tool" id="ap-make">Make draft</button></div>
+          <label class="field" style="margin-top:14px">Your draft (you can edit it here)
+            <textarea id="ap-out" style="min-height:220px" placeholder="Press Make draft to see it here"></textarea>
+          </label>
+          <p class="status warning" id="ap-status" role="status" aria-live="polite">Words in [brackets] still need your details.</p>
+          <div class="controls"><button type="button" class="tool" id="ap-copy" disabled>Copy draft</button></div>
+        </section>
         <section class="app-panel">
           <h2>Human review &amp; export</h2>
           <label class="check"><input type="checkbox" id="reviewed"> I have reviewed this record and understand it is not a legal determination.</label>
@@ -693,5 +778,161 @@
   })();
   </script>
   <script src="../js/pwa.js"></script>
+  <style>
+    .strike-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin: 8px 0 14px; }
+    .strike-card { border: 1px solid var(--gold); border-radius: 12px; padding: 14px 16px; background: var(--ink); min-width: 0; }
+    .strike-card .look-sub { margin-top: 0; }
+    .strike-card p, .strike-card li { color: var(--parchment); }
+    .strike-card ul { margin: 8px 0 0; padding-left: 18px; }
+    .strike-card li { margin: 6px 0; }
+    .strike-src { font-size: 0.9rem; color: var(--muted); margin: 10px 0 20px; }
+    .strike-src a { color: var(--gold-hi); }
+    #strikes input[type="date"] { display: block; width: 100%; margin-top: 6px; font-size: 16px; background: var(--ink); color: var(--parchment); border: 1px solid var(--hairline); border-radius: 10px; padding: 10px 12px; color-scheme: dark; }
+    #strikes [data-ap-for][hidden], #sk-sum:empty { display: none; }
+    .sk-list { list-style: none; padding: 0; margin: 10px 0 22px; }
+    .sk-list li { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; border: 1px solid var(--hairline); border-radius: 10px; padding: 10px 12px; margin: 8px 0; background: var(--ink); }
+    .sk-list li.gone { opacity: 0.55; }
+    .sk-list strong { color: var(--parchment); }
+    .sk-list small { display: block; color: var(--muted); }
+    .sk-list button { flex: 0 0 auto; min-height: 44px; }
+    @media print { #strikes { display: none !important; } }
+  </style>
+  <script>
+  /* Got a strike: explainer, a strike tracker kept in this browser, and draft helpers. Nothing is sent. */
+  (function () {
+    "use strict";
+    var $ = function (id) { return document.getElementById(id); };
+    if (!$("strikes")) return;
+    var KEY = "enforcement-mode-strikes-v1";
+    var NAMES = { cg: "Community Guidelines strike", cr: "Copyright strike" };
+
+    function load() { try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) { return []; } }
+    function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* ignore */ } }
+    function parse(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+    function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+    function nice(d) { return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
+    function plus(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+
+    function render() {
+      var list = load().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      var t = today();
+      var ul = $("sk-list");
+      ul.textContent = "";
+      var active = { cg: 0, cr: 0 };
+      list.forEach(function (s) {
+        var given = parse(s.date); if (!given) return;
+        var ends = plus(given, 90);
+        var left = Math.round((ends - t) / 86400000);
+        var li = document.createElement("li");
+        if (left <= 0) li.className = "gone"; else active[s.type] = (active[s.type] || 0) + 1;
+        var box = document.createElement("div");
+        var b = document.createElement("strong"); b.textContent = NAMES[s.type] || "Strike";
+        var a = document.createElement("small"); a.textContent = "Given " + nice(given) + (s.note ? " · " + s.note : "");
+        var c = document.createElement("small");
+        c.textContent = left > 0
+          ? "Should expire " + nice(ends) + " (" + left + (left === 1 ? " day" : " days") + " left)" + (s.type === "cr" ? ", once you finish Copyright School" : "")
+          : "Past 90 days on " + nice(ends) + ". Check YouTube Studio to confirm it's gone.";
+        box.appendChild(b); box.appendChild(a); box.appendChild(c);
+        if (s.type === "cg" && left > 0 && plus(given, 7) > t) {
+          var f = document.createElement("small");
+          f.textContent = "If this was your first strike, posting should come back about " + nice(plus(given, 7)) + ".";
+          box.appendChild(f);
+        }
+        var del = document.createElement("button"); del.type = "button"; del.className = "tool"; del.textContent = "Remove";
+        del.addEventListener("click", function () { save(load().filter(function (x) { return x.id !== s.id; })); render(); });
+        li.appendChild(box); li.appendChild(del); ul.appendChild(li);
+      });
+      var msgs = [];
+      if (active.cg === 1) msgs.push("1 active Community Guidelines strike. Another one within 90 days means 2 weeks with no posting.");
+      if (active.cg >= 2) msgs.push(active.cg + " active Community Guidelines strikes. One more within 90 days and your channel may be removed.");
+      if (active.cr === 1) msgs.push("1 active copyright strike.");
+      if (active.cr === 2) msgs.push("2 active copyright strikes. A third within 90 days and your channel can be removed.");
+      if (active.cr >= 3) msgs.push(active.cr + " active copyright strikes. Your channel can be removed. Check YouTube Studio and talk to a qualified attorney.");
+      var sum = $("sk-sum");
+      sum.className = (active.cg >= 2 || active.cr >= 2) ? "status warning" : "status";
+      sum.textContent = msgs.join(" ");
+    }
+
+    function add() {
+      var d = $("sk-date").value, err = $("sk-error");
+      var given = parse(d);
+      if (!given) { err.textContent = "Pick the date YouTube gave the strike."; $("sk-date").focus(); return; }
+      if (given > today()) { err.textContent = "That date is in the future. Pick the date YouTube gave the strike."; return; }
+      err.textContent = "";
+      var list = load();
+      list.push({ id: String(Date.now()), type: $("sk-type").value, date: iso(given), note: ($("sk-note").value || "").trim().slice(0, 120) });
+      save(list);
+      $("sk-note").value = "";
+      render();
+    }
+
+    function v(id, blank) { var x = ($(id).value || "").trim(); return x ? x : "[" + blank + "]"; }
+
+    function showAp() {
+      var k = $("ap-kind").value;
+      document.querySelectorAll("#strikes [data-ap-for]").forEach(function (el) { el.hidden = el.getAttribute("data-ap-for") !== k; });
+    }
+
+    function build() {
+      var video = v("ap-video", "Link to the removed video");
+      var why = v("ap-why", "Why the removal was a mistake, in your own words");
+      if ($("ap-kind").value === "appeal") {
+        return "COMMUNITY GUIDELINES STRIKE APPEAL (DRAFT — NOT SENT)\n\n" +
+          "Hello YouTube team,\n\n" +
+          "Please review the Community Guidelines strike on my video: " + video + "\n" +
+          "Policy named in the notice: " + v("ap-policy", "Policy YouTube named") + "\n\n" +
+          "I believe this video does not break that policy because: " + why + "\n\n" +
+          "Thank you,\n" + v("ap-channel", "Channel name") + "\n\n" +
+          "BEFORE YOU SEND (delete this part):\n" +
+          "- Fix every word in [brackets].\n" +
+          "- Send your appeal from YouTube Studio, using the strike notice. Keep it short, calm, and true.\n" +
+          "- Enforcement Mode never sends this for you.";
+      }
+      return "COPYRIGHT COUNTER NOTIFICATION (DRAFT — NOT SENT)\n\n" +
+        "1. Video that was removed: " + video + "\n\n" +
+        "2. Why I believe the removal was a mistake or misidentification: " + why + "\n\n" +
+        "3. I swear, under penalty of perjury, that I have a good faith belief that the material was removed or disabled as a result of a mistake or misidentification of the material to be removed or disabled.\n\n" +
+        "4. I consent to the jurisdiction of the Federal District Court for the district in which my address is located, or if my address is outside of the United States, the judicial district in which YouTube is located, and will accept service of process from the claimant.\n\n" +
+        "5. Full legal name: " + v("ap-name", "Full legal name") + "\n" +
+        "Address: " + v("ap-address", "Mailing address") + "\n" +
+        "Phone: " + v("ap-phone", "Phone number") + "\n\n" +
+        "Signature: ____________________ (you type your full legal name here yourself)\n\n" +
+        "BEFORE YOU SEND (delete this part):\n" +
+        "- Fix every word in [brackets].\n" +
+        "- Only send this if the removal was a real mistake, or you believe your use is fair use. The four fair use questions under Notice templates (pick Takedown request) can help you think it through.\n" +
+        "- Statement 3 is sworn under penalty of perjury. False information can lead to legal trouble and to your channel being removed.\n" +
+        "- YouTube shares your counter notification with the person who made the claim, including your name, address, and phone number. A lawyer can send it for you instead.\n" +
+        "- After it is forwarded, the claimant has 10 US business days to show they took legal action. If they don't, YouTube may put your video back.\n" +
+        "- If you are not sure, ask a qualified attorney before you send.\n" +
+        "- Send it from YouTube Studio's counter notification form. You can copy these answers into it.\n" +
+        "- Enforcement Mode never sends this for you.";
+    }
+
+    function refresh() {
+      var text = $("ap-out").value, has = text.trim().length > 0;
+      $("ap-copy").disabled = !has;
+      var n = (text.match(/\[[^\]\n]+\]/g) || []).length, st = $("ap-status");
+      if (!has) { st.className = "status warning"; st.textContent = "Words in [brackets] still need your details."; }
+      else if (n) { st.className = "status warning"; st.textContent = n + (n === 1 ? " spot in [brackets] still needs" : " spots in [brackets] still need") + " your details. Draft only; nothing has been sent."; }
+      else { st.className = "status ok"; st.textContent = "No [bracket] blanks left. Still a draft: read it over before you use it. Nothing has been sent."; }
+    }
+
+    function copy() {
+      var text = $("ap-out").value, b = $("ap-copy");
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy draft"; }, 1600); };
+      var legacy = function () { var t = $("ap-out"); t.focus(); t.select(); try { document.execCommand("copy"); done(); } catch (e) { /* ignore */ } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(legacy); else legacy();
+    }
+
+    $("sk-date").max = iso(today());
+    $("sk-add").addEventListener("click", add);
+    $("ap-kind").addEventListener("change", showAp);
+    $("ap-make").addEventListener("click", function () { $("ap-out").value = build(); refresh(); });
+    $("ap-out").addEventListener("input", refresh);
+    $("ap-copy").addEventListener("click", copy);
+    showAp(); refresh(); render();
+  })();
+  </script>
 </body>
 </html>
