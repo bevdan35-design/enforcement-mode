@@ -133,6 +133,14 @@
           <label class="field">What you saw
             <textarea id="look-found-what" style="min-height:72px" placeholder="Example: my full book offered as a free PDF download"></textarea>
           </label>
+          <div class="field pic-field">
+            <span>Screenshot of the copy (optional)</span>
+            <label class="tool pic-btn" for="look-found-img">Add a picture</label>
+            <input type="file" id="look-found-img" accept="image/*" class="pic-input">
+            <div id="look-found-img-preview" class="pic-preview"></div>
+            <button type="button" class="tool" id="look-found-img-clear" hidden>Remove picture</button>
+            <small class="pic-note">Stays in this browser. Nothing is uploaded.</small>
+          </div>
           <p class="error" id="look-error" role="alert"></p>
           <div class="controls">
             <button type="button" class="tool" id="look-save">Save to my record</button>
@@ -159,6 +167,14 @@
           <label class="field">What does this evidence actually support?
             <textarea id="support"></textarea>
           </label>
+          <div class="field pic-field">
+            <span>Picture or screenshot (optional)</span>
+            <label class="tool pic-btn" for="evidence-img">Add a picture</label>
+            <input type="file" id="evidence-img" accept="image/*" class="pic-input">
+            <div id="evidence-img-preview" class="pic-preview"></div>
+            <button type="button" class="tool" id="evidence-img-clear" hidden>Remove picture</button>
+            <small class="pic-note">A screenshot of a copy, your original file, or a dated photo. It stays in this browser and goes into your exported record. Nothing is uploaded.</small>
+          </div>
           <p class="error" id="evidence-error" role="alert"></p>
           <button type="button" class="tool" id="add">Add evidence entry</button>
           <div id="entries" class="entries"></div>
@@ -670,8 +686,30 @@
       var err = $("look-error");
       if (!url || !/^https?:\/\/\S+$/i.test(url)) { err.textContent = "Paste the full link to the copy (it starts with http)."; $("look-found-url").focus(); return null; }
       err.textContent = "";
-      return { url: url, site: site, what: what, date: today() };
+      return { url: url, site: site, what: what, date: today(), image: foundImage };
     }
+
+    var foundImage = "";
+    function showFoundImage() {
+      var box = $("look-found-img-preview");
+      box.innerHTML = "";
+      if (foundImage) {
+        var im = document.createElement("img");
+        im.className = "ev-img"; im.src = foundImage; im.alt = "Screenshot ready to save";
+        box.appendChild(im);
+      }
+      $("look-found-img-clear").hidden = !foundImage;
+    }
+    $("look-found-img").addEventListener("change", function () {
+      var input = $("look-found-img");
+      var file = input.files && input.files[0];
+      input.value = "";
+      var EM = window.EnforcementMode;
+      if (!file || !EM) return;
+      EM.readImage(file).then(function (d) { $("look-error").textContent = ""; foundImage = d; showFoundImage(); })
+        .catch(function (e) { $("look-error").textContent = EM.imageError(e); });
+    });
+    $("look-found-img-clear").addEventListener("click", function () { foundImage = ""; showFoundImage(); });
 
     function saveFound() {
       var f = found();
@@ -680,7 +718,9 @@
       $("evidence").value = f.url;
       $("confidence").value = "Unverified";
       $("support").value = "Possible copy found " + f.date + (f.site ? " on " + f.site : "") + (f.what ? ": " + f.what : "") + ". Not yet confirmed.";
+      if (window.EnforcementMode) window.EnforcementMode.setPendingImage(f.image || "");
       $("add").click();
+      foundImage = ""; showFoundImage();
       // Monitor stage notes
       setStageField(3, 1, f.date + " — " + (f.site || "Unknown site") + ": " + (f.what || "possible copy") + " (" + f.url + ")", true);
       setStageField(3, 2, f.date + " — evidence: " + f.url, true);

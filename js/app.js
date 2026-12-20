@@ -68,7 +68,11 @@
 
   const CONFIDENCE = ["Unverified", "Estimate", "Verified"];
   const VALUE_KEY = /^(review|protect):[0-5]:[0-3]$/;
-  const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
+  const MAX_IMPORT_BYTES = 12 * 1024 * 1024;
+  /* Pictures attached to evidence: kept as small JPEG data URLs in this browser only. */
+  const IMAGE_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+  const MAX_IMAGE_CHARS = 1500000;
+  const okImage = (v) => typeof v === "string" && v.length <= MAX_IMAGE_CHARS && IMAGE_RE.test(v);
 
   /* Copy only known, well-formed parts of a record into a fresh state.
      Anything unexpected is dropped, never trusted. */
@@ -100,6 +104,7 @@
           support: e.support,
           confidence: CONFIDENCE.includes(e.confidence) ? e.confidence : "Unverified",
           addedAt: typeof e.addedAt === "string" ? e.addedAt : new Date().toISOString(),
+          ...(okImage(e.image) ? { image: e.image } : {}),
         });
       });
     }
@@ -135,9 +140,63 @@
         log: state.log,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      return true;
     } catch (err) {
       /* private mode or quota — the session still works in memory */
+      return false;
     }
+  }
+
+  function entryImageHtml(e, i) {
+    return okImage(e.image)
+      ? '<img class="ev-img" src="' + escapeHtml(e.image) + '" alt="Picture attached to evidence entry ' + (i + 1) + '" loading="lazy">'
+      : "";
+  }
+
+  /* Read a picture the user picks, shrink it to at most 1200 px, and return a JPEG data URL.
+     Nothing is uploaded: the picture stays in this browser. */
+  function readImage(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !/^image\//.test(file.type || "")) { reject(new Error("type")); return; }
+      if (file.size > 25 * 1024 * 1024) { reject(new Error("size")); return; }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("read"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("decode"));
+        img.onload = () => {
+          const max = 1200;
+          const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * scale));
+          const h = Math.max(1, Math.round(img.naturalHeight * scale));
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const out = c.toDataURL("image/jpeg", 0.78);
+          if (okImage(out)) resolve(out); else reject(new Error("size"));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  const imageError = (err) =>
+    err && err.message === "size" ? "That picture is too large. Try a screenshot instead."
+    : "That picture couldn't be opened. Try a JPG or PNG, or take a screenshot.";
+
+  let pendingImage = "";
+  function showPendingImage() {
+    const box = $("evidence-img-preview");
+    const clear = $("evidence-img-clear");
+    if (box) box.innerHTML = pendingImage ? '<img class="ev-img" src="' + escapeHtml(pendingImage) + '" alt="Picture ready to attach">' : "";
+    if (clear) clear.hidden = !pendingImage;
+  }
+  function setPendingImage(dataUrl) {
+    pendingImage = okImage(dataUrl) ? dataUrl : "";
+    showPendingImage();
   }
 
   function escapeHtml(v) {
@@ -248,7 +307,7 @@
           "<p><strong>Entry " + (i + 1) + "</strong> <span class='conf'>" + escapeHtml(e.confidence || "Unverified") + "</span> — " + escapeHtml(e.ref) +
           "<br>" + escapeHtml(e.support) +
           (e.addedAt ? "<br><span class='empty'>" + escapeHtml(e.addedAt) + "</span>" : "") +
-          "</p>"
+          "</p>" + entryImageHtml(e, i)
         );
       });
     }
@@ -347,7 +406,7 @@
           .map(
             (e, i) =>
               "<p><strong>Entry " + (i + 1) + "</strong> <span class='conf'>" + escapeHtml(e.confidence || "Unverified") + "</span> — " + escapeHtml(e.ref) +
-              "<br>" + escapeHtml(e.support) + "</p>"
+              "<br>" + escapeHtml(e.support) + "</p>" + entryImageHtml(e, i)
           )
           .join("")
       : "<p class='empty'>No evidence entries yet. Add a reference and a short explanation of what it supports.</p>";
@@ -438,13 +497,35 @@
       return;
     }
     if (err) err.textContent = "";
-    state.entries.push({ ref, support, confidence: ($("confidence") || {}).value || "Unverified", addedAt: new Date().toISOString() });
-    record("Added evidence entry");
+    const entry = { ref, support, confidence: ($("confidence") || {}).value || "Unverified", addedAt: new Date().toISOString() };
+    if (pendingImage) entry.image = pendingImage;
+    state.entries.push(entry);
+    record(entry.image ? "Added evidence entry with a picture" : "Added evidence entry");
     $("evidence").value = "";
     $("support").value = "";
-    persist();
+    setPendingImage("");
+    const saved = persist();
     render();
+    if (!saved && entry.image && err) {
+      err.textContent = "Your entry was added, but this browser is out of room to keep its pictures after you close the page. Tap Export to save a copy with the pictures.";
+    }
   };
+
+  if ($("evidence-img")) {
+    $("evidence-img").onchange = () => {
+      const input = $("evidence-img");
+      const f = input.files && input.files[0];
+      input.value = "";
+      const err = $("evidence-error");
+      if (!f) return;
+      readImage(f).then((d) => { if (err) err.textContent = ""; setPendingImage(d); })
+        .catch((e) => { if (err) err.textContent = imageError(e); });
+    };
+  }
+  if ($("evidence-img-clear")) $("evidence-img-clear").onclick = () => setPendingImage("");
+
+  /* Shared with the Look for copies panel, so a found copy can carry its screenshot. */
+  window.EnforcementMode = Object.freeze({ readImage, setPendingImage, imageError });
 
   $("reviewed").onchange = update;
   $("export").onclick = exportRecord;

@@ -515,3 +515,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media print {
   .photo-band, .brand-wall { display: none; }
 }
+
+/* Pictures on evidence entries (Dec 20 2026 preview) */
+.pic-field { display: grid; gap: 8px; justify-items: start; }
+.pic-field > span { font-weight: 600; }
+.pic-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }
+label.pic-btn {
+  cursor: pointer; display: inline-flex; align-items: center; min-height: 52px;
+  padding: 12px 22px; border-radius: 2px; background: transparent; color: var(--parchment);
+  border: 1px solid rgba(201, 164, 92, 0.45); font-family: var(--font-label); font-weight: 600;
+  font-size: 0.84rem; letter-spacing: 0.14em; text-transform: uppercase;
+}
+label.pic-btn:hover { background: rgba(201, 164, 92, 0.08); border-color: var(--gold-hi); color: var(--gold-hi); }
+.pic-input:focus-visible ~ .pic-preview { outline: none; }
+.pic-note { color: var(--muted); font-size: 0.85rem; }
+.pic-preview:empty { display: none; }
+.ev-img { display: block; max-width: min(100%, 360px); max-height: 320px; width: auto; height: auto; object-fit: contain; border: 1px solid var(--hairline); border-radius: 8px; margin: 6px 0 12px; background: #fff; }
+@media print { .ev-img { max-width: 60%; max-height: 300px; } .pic-field { display: none; } }
