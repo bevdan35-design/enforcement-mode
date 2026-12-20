@@ -1,6 +1,6 @@
 /* Enforcement Mode service worker — caches the site shell for offline use.
    Bump CACHE when the shell files change so clients replace the old cache. */
-const CACHE = "enforcement-mode-pwa-v5";
+const CACHE = "enforcement-mode-pwa-v6";
 const SHELL = [
   "./",
   "./index.html",
@@ -21,6 +21,13 @@ const SHELL = [
   "./assets/apple-touch-icon.png",
   "./assets/favicon-32.png",
   "./assets/og-image.png",
+  "./assets/photos/creator-desk-640.jpg",
+  "./assets/photos/creator-desk-1080.jpg",
+  "./assets/photos/camera-folders-640.jpg",
+  "./assets/photos/camera-folders-1080.jpg",
+  "./assets/photos/bts-wall-sign-640.jpg",
+  "./assets/photos/bts-wall-sign-1080.jpg",
+  "./assets/photos/bt-studios-mark-160.jpg",
   "./fonts/cormorant-garamond-latin-wght-normal.woff2",
   "./fonts/cormorant-garamond-latin-wght-italic.woff2",
   "./fonts/cormorant-garamond-latin-ext-wght-normal.woff2",
