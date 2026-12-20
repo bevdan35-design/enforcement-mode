@@ -22,6 +22,7 @@
   <meta name="twitter:image" content="../assets/og-image.png">
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/luxury.css">
+  <link rel="stylesheet" href="../css/studio-ai.css">
 </head>
 <body class="app">
   <a class="skip" href="#heading">Skip to workflow</a>
@@ -44,6 +45,7 @@
     <nav class="site-nav" aria-label="Primary">
       <a href="../">Overview</a>
       <a href="./" aria-current="page">Demo</a>
+      <a href="../vault/">Vault</a>
     </nav>
   </header>
   <section class="lux-hero"><div class="guilloche" aria-hidden="true"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#C9A45C" stroke-opacity=".07" stroke-width=".6"><circle cx="450.0" cy="200.0" r="190"/><circle cx="449.4" cy="213.1" r="190"/><circle cx="447.7" cy="226.0" r="190"/><circle cx="444.9" cy="238.8" r="190"/><circle cx="441.0" cy="251.3" r="190"/><circle cx="435.9" cy="263.4" r="190"/><circle cx="429.9" cy="275.0" r="190"/><circle cx="422.9" cy="286.0" r="190"/><circle cx="414.9" cy="296.4" r="190"/><circle cx="406.1" cy="306.1" r="190"/><circle cx="396.4" cy="314.9" r="190"/><circle cx="386.0" cy="322.9" r="190"/><circle cx="375.0" cy="329.9" r="190"/><circle cx="363.4" cy="335.9" r="190"/><circle cx="351.3" cy="341.0" r="190"/><circle cx="338.8" cy="344.9" r="190"/><circle cx="326.0" cy="347.7" r="190"/><circle cx="313.1" cy="349.4" r="190"/><circle cx="300.0" cy="350.0" r="190"/><circle cx="286.9" cy="349.4" r="190"/><circle cx="274.0" cy="347.7" r="190"/><circle cx="261.2" cy="344.9" r="190"/><circle cx="248.7" cy="341.0" r="190"/><circle cx="236.6" cy="335.9" r="190"/><circle cx="225.0" cy="329.9" r="190"/><circle cx="214.0" cy="322.9" r="190"/><circle cx="203.6" cy="314.9" r="190"/><circle cx="193.9" cy="306.1" r="190"/><circle cx="185.1" cy="296.4" r="190"/><circle cx="177.1" cy="286.0" r="190"/><circle cx="170.1" cy="275.0" r="190"/><circle cx="164.1" cy="263.4" r="190"/><circle cx="159.0" cy="251.3" r="190"/><circle cx="155.1" cy="238.8" r="190"/><circle cx="152.3" cy="226.0" r="190"/><circle cx="150.6" cy="213.1" r="190"/><circle cx="150.0" cy="200.0" r="190"/><circle cx="150.6" cy="186.9" r="190"/><circle cx="152.3" cy="174.0" r="190"/><circle cx="155.1" cy="161.2" r="190"/><circle cx="159.0" cy="148.7" r="190"/><circle cx="164.1" cy="136.6" r="190"/><circle cx="170.1" cy="125.0" r="190"/><circle cx="177.1" cy="114.0" r="190"/><circle cx="185.1" cy="103.6" r="190"/><circle cx="193.9" cy="93.9" r="190"/><circle cx="203.6" cy="85.1" r="190"/><circle cx="214.0" cy="77.1" r="190"/><circle cx="225.0" cy="70.1" r="190"/><circle cx="236.6" cy="64.1" r="190"/><circle cx="248.7" cy="59.0" r="190"/><circle cx="261.2" cy="55.1" r="190"/><circle cx="274.0" cy="52.3" r="190"/><circle cx="286.9" cy="50.6" r="190"/><circle cx="300.0" cy="50.0" r="190"/><circle cx="313.1" cy="50.6" r="190"/><circle cx="326.0" cy="52.3" r="190"/><circle cx="338.8" cy="55.1" r="190"/><circle cx="351.3" cy="59.0" r="190"/><circle cx="363.4" cy="64.1" r="190"/><circle cx="375.0" cy="70.1" r="190"/><circle cx="386.0" cy="77.1" r="190"/><circle cx="396.4" cy="85.1" r="190"/><circle cx="406.1" cy="93.9" r="190"/><circle cx="414.9" cy="103.6" r="190"/><circle cx="422.9" cy="114.0" r="190"/><circle cx="429.9" cy="125.0" r="190"/><circle cx="435.9" cy="136.6" r="190"/><circle cx="441.0" cy="148.7" r="190"/><circle cx="444.9" cy="161.2" r="190"/><circle cx="447.7" cy="174.0" r="190"/><circle cx="449.4" cy="186.9" r="190"/></g></svg></div>
@@ -815,6 +817,39 @@
       });
     });
     render();
+  })();
+  </script>
+  <script src="../js/studio-ai.js"></script>
+  <script>
+  /* Studio assistant on the Demo page. Built-in help works with AI off; AI answers only if the user turns it on. */
+  (function () {
+    "use strict";
+    if (!window.StudioAI) return;
+    StudioAI.configure({
+      app: "enforcement",
+      cloudAllowed: function () { try { return localStorage.getItem("enforcement-mode-unlocked-v1") === "yes"; } catch (e) { return false; } },
+      cloudLockedText: "Own-key AI comes with the $10 Enforcement Mode unlock. Free on-device AI and the built-in rules work for everyone."
+    });
+    function summary() {
+      var s = null;
+      try { s = JSON.parse(localStorage.getItem("enforcement-mode-session-v3") || "null"); } catch (e) { s = null; }
+      if (!s) return "No saved Demo record yet.";
+      var filled = Object.keys(s.values || {}).filter(function (k) { return String(s.values[k] || "").trim(); }).length;
+      return "Demo record: workflow " + (s.mode || "review") + ", " + filled + " answers filled, " + (s.entries || []).length + " evidence entries, " + Object.keys(s.gates || {}).length + " of 10 review gates ticked.";
+    }
+    StudioAI.mountAssistant({
+      title: "Enforcement Mode assistant",
+      intro: "Hi. Ask how the workflows, evidence log, notice templates or strike tracker work. Organizing help only, not legal advice.",
+      system: "You help people use Enforcement Mode, an organizing tool for creative-work evidence. Never give legal advice or say whether someone owns something or would win.",
+      getContext: summary,
+      topics: [
+        { q: "Which workflow should I use?", keys: "workflow review protect start which", a: "Use Review new content when you are about to use or publish something and want to check rights questions. Use Protect your work to register and keep a record of your own work. Each keeps its own answers." },
+        { q: "Where do I fingerprint my files?", keys: "hash fingerprint sha256 file vault proof", a: "Open the Vault (top menu). Add files there and each one gets a SHA-256 fingerprint made on your device, with a linked timeline and a printable report." },
+        { q: "How do I save or move my record?", keys: "save export backup json move phone", a: "Use Human review & export at the bottom to download the record as JSON. On another device, import it from the same section." },
+        { q: "How do I draft a takedown notice?", keys: "notice takedown dmca template draft", a: "Scroll to Notice templates. Fill in your details and copy the draft. It is never sent for you; have a person or qualified professional review it first." },
+        { q: "Is this legal advice?", keys: "legal lawyer attorney advice", a: "No. Enforcement Mode is an organizing tool, not legal advice. For legal advice, consult a qualified attorney." }
+      ]
+    });
   })();
   </script>
   <script src="../js/pwa.js"></script>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="description" content="Enforcement Mode evidence vault: log your creative work, fingerprint files on your own device, keep a linked timeline, and print an evidence report. Organizing tool, not legal advice.">
+  <title>Evidence Vault — Enforcement Mode</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="Evidence Vault — Enforcement Mode">
+  <meta property="og:description" content="Fingerprint your files on your own device, keep a linked timeline, and print an evidence report. Organizing tool, not legal advice.">
+  <meta property="og:image" content="../assets/og-image.png">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/luxury.css">
+  <link rel="stylesheet" href="../css/vault.css">
+  <link rel="stylesheet" href="../css/studio-ai.css">
+</head>
+<body class="app">
+  <a class="skip" href="#v-detail">Skip to the open record</a>
+  <header class="site-header">
+    <a class="brand" href="../">
+      <svg class="mark" style="width:36px;height:36px" viewBox="0 0 64 64" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="9" r="3" fill="currentColor"/>
+  <path d="M32 12v36M18 56h28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M22 56v-3M42 56v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M8 22h48" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M14 22v10M50 22v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M6 32c0 7 3.6 12 8 12s8-5 8-12H6z" stroke="currentColor" stroke-width="1.7" fill="currentColor" fill-opacity=".08"/>
+  <path d="M42 32c0 7 3.6 12 8 12s8-5 8-12H42z" stroke="currentColor" stroke-width="1.7" fill="currentColor" fill-opacity=".08"/>
+</svg>
+      <span class="brand-lockup">
+        <strong>Enforcement Mode</strong>
+        <small>Evidence review</small>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../">Overview</a>
+      <a href="../app/">Demo</a>
+      <a href="./" aria-current="page">Vault</a>
+    </nav>
+  </header>
+  <div class="wrap">
+    <p class="eyebrow">Enforcement Mode · Evidence vault</p>
+    <h1 class="lux-title">Evidence <span class="foil"><em>Vault</em></span></h1>
+    <p class="scope"><strong>Organizing tool, not legal advice.</strong> The vault fingerprints your files with SHA-256 right here on your device and keeps a linked timeline, so you can show a file has not changed and when you logged it. Dates come from this device's clock and from the files, so they are not independent proof of when something was made. Nothing is uploaded. For legal advice, consult a qualified attorney.</p>
+    <div id="v-banner" class="v-banner" role="status" hidden></div>
+    <div class="v-toolbar">
+      <button type="button" class="btn" id="v-new">New piece of work</button>
+      <button type="button" class="btn ghost" id="v-export">Download backup</button>
+      <label class="v-check"><input type="checkbox" id="v-with-copies"> <span>Include file copies</span></label>
+      <input type="file" id="v-import" class="sr-only" accept="application/json,.json">
+      <label class="btn ghost" for="v-import">Bring in a backup</label>
+      <span id="v-ai-slot"></span>
+    </div>
+    <div class="v-shell">
+      <aside class="v-side" aria-label="Your records">
+        <label class="sr-only" for="v-search">Search records</label>
+        <input id="v-search" class="v-search" type="search" placeholder="Search records" autocomplete="off">
+        <p id="v-count" class="v-count"></p>
+        <ul id="v-list" class="v-list"></ul>
+      </aside>
+      <main id="v-detail" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="v-toast" class="v-toast" role="status" hidden></div>
+  <div id="v-print" aria-hidden="true"></div>
+  <script src="../js/studio-ai.js"></script>
+  <script src="../js/vault-db.js"></script>
+  <script src="../js/vault.js"></script>
+  <script src="../js/pwa.js"></script>
+</body>
+</html>

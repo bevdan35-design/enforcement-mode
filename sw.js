@@ -1,6 +1,7 @@
 /* Enforcement Mode service worker — caches the site shell for offline use.
    Bump CACHE when the shell files change so clients replace the old cache. */
-const CACHE = "enforcement-mode-pwa-v6";
+const CACHE = "enforcement-mode-pwa-v7";
+const CACHE_PREFIX = "enforcement-mode-pwa-";
 const SHELL = [
   "./",
   "./index.html",
@@ -12,6 +13,13 @@ const SHELL = [
   "./js/app.js",
   "./js/pwa.js",
   "./js/vendor/pdf-lib.min.js",
+  "./js/studio-ai.js",
+  "./js/vault-db.js",
+  "./js/vault.js",
+  "./vault/",
+  "./vault/index.html",
+  "./css/vault.css",
+  "./css/studio-ai.css",
   "./assets/blank-record.json",
   "./manifest.webmanifest",
   "./assets/mark.svg",
@@ -58,7 +66,8 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))
+        /* Only clear this site's own old caches; the on-device AI model cache must survive. */
+        Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE).map((key) => caches.delete(key)))
       )
       .then(() => self.clients.claim())
   );
