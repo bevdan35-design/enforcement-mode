@@ -946,7 +946,7 @@
     AI.configure({
       app: "enforcement",
       cloudAllowed: function () { try { return localStorage.getItem(UNLOCK_KEY) === "yes"; } catch (e) { return false; } },
-      cloudLockedText: "Own-key AI comes with the $10 Enforcement Mode unlock. Free on-device AI and the built-in rules work for everyone."
+      cloudLockedText: "Own-key AI comes with the $9.03 Enforcement Mode unlock. Free on-device AI and the built-in rules work for everyone."
     });
     $("v-ai-slot").append(AI.badge());
     $("v-new").addEventListener("click", newAsset);
